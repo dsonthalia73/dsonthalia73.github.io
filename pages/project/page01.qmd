@@ -474,7 +474,7 @@ p <- reporting |>
   scale_x_continuous(breaks = 1:3, labels = x_labels, expand = expansion(add = 0.25)) +
   scale_y_continuous(limits = y_lim, breaks = scales::breaks_pretty(n = 5)) +
   labs(
-    title = "Median SAT rose mainly because low-scoring colleges stopped reporting",
+    title = "Median SAT rose mostly because low-scoring colleges dropped out",
     subtitle = paste0("Up 42 points across all reporting colleges, but only 17 at the same ",
                       format(n_fixed, big.mark = ","), " colleges"),
     x = NULL, y = "Median average SAT",
@@ -907,7 +907,8 @@ p <- pell |>
     title = "Low-income enrollment fell by about the same in every group",
     subtitle = "Change in each college's share of undergraduates with Pell grants, 2018-19 to 2024-25",
     x = "Change in Pell share (percentage points)", y = NULL,
-    caption = paste0(src_caption)
+    caption = paste0("Dark bar: middle half of colleges. Changes beyond -20 or +15 points are drawn at the edge.\n",
+                     src_caption)
   ) +
   theme_dhriti(grid = "x") +
   theme(legend.position = "none",
