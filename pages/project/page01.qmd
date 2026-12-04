@@ -1,13 +1,15 @@
 ---
 title: "Published SAT scores rose because fewer low scorers sent them"
 subtitle: "What test-optional admissions did to the SAT numbers colleges publish"
+execute:
+  echo: false
+  message: false
+  warning: false
 ---
 
 Before looking at what happened to scores, it helps to see where colleges started and how fast they moved. The first two charts show the world before the pandemic. The next two show the shift away from testing and sort colleges into the groups that the rest of the project compares.
 
 ```{r, setup}
-#| message: false
-#| warning: false
 #| include: false
 
 # libraries and functions --------------------------------------------------
@@ -82,6 +84,25 @@ timing_cols <- c("Not required in 2018-19" = teal_light,
                  "Dropped, then reinstated"                = unname(dhriti_cols["rule"]))
 
 src_caption <- "Source: U.S. Department of Education, College Scorecard."
+
+# Groups used in Charts 7, 9 and 10: the two "dropped" groups combined, and the
+# 10 reinstated colleges set aside (too few to analyse). Same order and colours
+# in every chart: time order, darker = kept requiring scores longer.
+# The combined group uses mid teal because 807 of its 902 colleges are the
+# mid-teal "Dropped by 2021-22" group in Chart 4.
+group_order <- c("Not required in 2018-19", "Dropped the requirement", "Required all three years")
+group_cols  <- c("Not required in 2018-19"  = teal_light,
+                 "Dropped the requirement"  = teal_mid,
+                 "Required all three years" = unname(dhriti_cols["ink"]))
+add_group <- function(df) {
+  df |>
+    filter(timing != "Dropped, then reinstated") |>
+    mutate(group = case_when(
+      dropped                              ~ "Dropped the requirement",
+      timing == "Not required in 2018-19"  ~ "Not required in 2018-19",
+      timing == "Required all three years" ~ "Required all three years"
+    ))
+}
 ```
 
 # Part 1: Before the pandemic
@@ -89,10 +110,6 @@ src_caption <- "Source: U.S. Department of Education, College Scorecard."
 ## Chart 1: Testing was the norm
 
 ```{r, plot-ch01-state-map}
-#| echo: false
-#| message: false
-#| warning: false
-
 # Tile map: one equal-sized square per state so small states stay readable
 state_grid <- tibble::tribble(
   ~stabbr, ~col, ~row,
@@ -113,9 +130,6 @@ state_grid <- tibble::tribble(
 min_state_n   <- 5   # fewer colleges than this: outlined, no value
 small_state_n <- 10  # 5-9 colleges: value shown with an asterisk
 
-# national share, so the "three in four" in the title is on the chart
-share_2018 <- mean(d$test_policy[d$year == 2018] == "Required")
-
 state_req_2018 <- d |>
   filter(year == 2018) |>
   group_by(stabbr) |>
@@ -130,9 +144,8 @@ state_req_2018 <- d |>
                           ifelse(small, "*", "")))
   )
 
-grey_states  <- paste(state_req_2018$stabbr[is.na(state_req_2018$share_plot)],
-                      collapse = ", ")
-small_states <- paste(state_req_2018$stabbr[state_req_2018$small], collapse = ", ")
+grey_states <- paste(state_req_2018$stabbr[is.na(state_req_2018$share_plot)],
+                     collapse = ", ")
 
 p <- state_req_2018 |>
   ggplot(aes(x = col, y = -row)) +
@@ -149,29 +162,25 @@ p <- state_req_2018 |>
             size = 2.9, lineheight = 0.9, fontface = "bold", show.legend = FALSE) +
   scale_fill_gradient(low = dhriti_seq[1], high = dhriti_seq[2],
                       na.value = dhriti_cols["rule"],
-                      limits = c(0, 1), labels = scales::percent,
-                      name = "Colleges requiring\nSAT or ACT") +
+                      limits = c(0, 1)) +
   scale_colour_manual(values = c("TRUE" = "white", "FALSE" = unname(dhriti_cols["ink"]))) +
   coord_equal() +
-    labs(
-        title = "Testing was the norm in 2018-19, except in New England",
+  labs(
+    title = "Testing was the norm in 2018-19, except in New England",
     subtitle = "Share of colleges requiring SAT or ACT scores, 2018-19; darker = higher share",
-    caption = paste0("*Fewer than ", small_state_n, " colleges in the sample.\n",
+    caption = paste0("* Fewer than ", small_state_n, " colleges in the sample.\n",
                      "Outlined: fewer than ", min_state_n, " colleges (", grey_states, ").\n",
                      "Puerto Rico and the Virgin Islands not shown. ", src_caption)
   ) +
   theme_dhriti(grid = "none") +
   theme(
     axis.text = element_blank(), axis.title = element_blank(),
-    panel.grid.major = element_blank(),
     # every tile is labelled with its value, so the colour legend would only repeat it
     legend.position = "none"
   )
 ```
 
 ```{r, saveplot-ch01-state-map}
-#| message: false
-#| warning: false
 #| include: false
 
 save_plot_as_png(plot = p, file_name = "01-state-map-2018.png", width = 7, height = 5.8)
@@ -188,10 +197,6 @@ So for most students in most states, sending a score was simply part of applying
 ## Chart 2: What reported scores looked like then
 
 ```{r, plot-ch02-sat-beeswarm}
-#| echo: false
-#| message: false
-#| warning: false
-
 sat_2018 <- d |>
   filter(year == 2018, !is.na(sat_avg))
 
@@ -225,7 +230,7 @@ p <- sat_2018 |>
                           round(sat_2018_q[2]))) +
   scale_x_continuous(limits = c(800, 1600), breaks = seq(800, 1600, 100)) +
   scale_y_continuous(limits = c(-0.7, 0.68)) +
-    labs(
+  labs(
     title = "Half of colleges' average SAT fell between 1068 and 1212",
     subtitle = paste0("Average SAT of admitted students, 2018-19; each dot is one of ",
                       format(nrow(sat_2018), big.mark = ","), " colleges"),
@@ -237,8 +242,6 @@ p <- sat_2018 |>
 ```
 
 ```{r, saveplot-ch02-sat-beeswarm}
-#| message: false
-#| warning: false
 #| include: false
 
 save_plot_as_png(plot = p, file_name = "02-sat-beeswarm-2018.png", height = 4.2)
@@ -255,10 +258,6 @@ Because 964 of these 1,081 colleges required a score, the averages in this chart
 ## Chart 3: Requirements collapsed
 
 ```{r, plot-ch03-policy-mix}
-#| echo: false
-#| message: false
-#| warning: false
-
 policy_mix <- d |>
   count(academic_year, test_policy) |>
   group_by(academic_year) |>
@@ -308,14 +307,11 @@ p <- policy_mix |>
                      "Test-blind: scores reported as neither required nor recommended; ",
                      "none published an average SAT.\n", src_caption)
   ) +
-    theme_dhriti(grid = "none") +
-  theme(legend.position = "none", axis.text.y = element_blank(),
-        panel.grid.major = element_blank())
+  theme_dhriti(grid = "none") +
+  theme(legend.position = "none", axis.text.y = element_blank())
 ```
 
 ```{r, saveplot-ch03-policy-mix}
-#| message: false
-#| warning: false
 #| include: false
 
 save_plot_as_png(plot = p, file_name = "03-policy-mix.png")
@@ -327,15 +323,11 @@ The shift was fast. The share of colleges requiring a test score fell from 76% i
 
 Most colleges did not stop using scores altogether. They made them optional: 74% of colleges were test-optional in 2021-22 and 71% in 2024-25. The share shown here as test-blind grew more slowly, from 6% to 15% to 24%. In the Scorecard these colleges report scores as "neither required nor recommended", and none of them published an average SAT in any year, so in practice they do not use scores.
 
-The difference matters for this project. Most test-optional colleges still accept scores and still report an average, but only from the applicants who decided to submit. (The optional group in 2018-19 and 2021-22 also includes colleges that only recommended scores, and those almost never published an average. The federal survey dropped "recommended" as an option after 2021-22.) Since test-optional colleges are now the large majority, most published averages now describe only the students who chose to send a score.
+The difference matters for this project. Most test-optional colleges still accept scores and report an average, but only from applicants who chose to submit one. Since they are now the large majority, most published averages now describe only those students.
 
 ## Chart 4: Colleges switched at different times
 
 ```{r, plot-ch04-switch-timing}
-#| echo: false
-#| message: false
-#| warning: false
-
 # Bars in time order (top = stopped requiring earliest), so the colour ramp
 # reads light to dark down the chart instead of jumping around
 timing_n <- d |>
@@ -357,7 +349,7 @@ p <- timing_n |>
             colour = dhriti_cols["body"]) +
   # bracket around the two dropped bars (y = 3 and 4: the factor is reversed,
   # so reinstated is 1 and not required is 5)
-    annotate("segment", x = 1180, xend = 1180, y = 2.7, yend = 4.3,
+  annotate("segment", x = 1180, xend = 1180, y = 2.7, yend = 4.3,
            colour = dhriti_cols["ink"], linewidth = 0.5) +
   annotate("segment", x = c(1160, 1160), xend = c(1180, 1180),
            y = c(2.7, 4.3), yend = c(2.7, 4.3),
@@ -374,15 +366,12 @@ p <- timing_n |>
     x = "Number of colleges", y = NULL, caption = src_caption
   ) +
   theme_dhriti(grid = "none") +
-  theme(legend.position = "none", panel.grid.major = element_blank(),
+  theme(legend.position = "none",
         axis.text.x = element_blank(), axis.title.x = element_blank(),
         axis.text.y = element_text(size = rel(1.05), colour = dhriti_cols["body"]))
 ```
 
-
 ```{r, saveplot-ch04-switch-timing}
-#| message: false
-#| warning: false
 #| include: false
 
 save_plot_as_png(plot = p, file_name = "04-switch-timing.png", height = 3.8)
@@ -392,7 +381,7 @@ save_plot_as_png(plot = p, file_name = "04-switch-timing.png", height = 3.8)
 
 Not every college made the change at the same time, and the timing is what lets us compare them. Of the 1,273 colleges, 807 (63%) dropped their requirement between 2018-19 and 2021-22. The data has only these snapshots, so a few may have switched in 2019, before the pandemic, but most switched in the first cycles after it began. Another 309 (24%) did not require scores even in 2018-19. A smaller group of 95 (7%) held on through 2021-22 and dropped the requirement by 2024-25. Just 52 colleges (4%) required scores in all three years, and 10 dropped the requirement and then brought it back.
 
-The rest of the project compares these groups, using the same names and colours in every chart: darker means the college kept requiring scores longer. The 52 colleges that required scores in all three years matter most, even though they are few. Every admitted student at these colleges still has a score, so their averages show what happened to scores when nothing changed about who reports them. Most of them are public, as are 8 of the 10 colleges that reinstated a requirement. The reinstated group is too small to analyze, so it is set aside in the later comparisons. Charts 7, 9 and 10 combine the two groups that dropped the requirement (bracketed above) into one group of 902 colleges.
+The rest of the project compares these groups, with the same names and colours in every chart: darker means the college kept requiring scores longer. The 52 colleges that required scores throughout are the benchmark. Every student they admit has a score, so their averages show what happened when nothing changed about who reports. The 10 that reinstated a requirement are too few to analyze and are set aside. Charts 7, 9 and 10 combine the two dropped groups (bracketed above) into one group of 902 colleges.
 
 If optional testing pushed published averages up, scores should rise wherever sending them was optional and should not rise where it was required.
 
@@ -403,10 +392,6 @@ The first question is the simplest: what happened to the scores colleges publish
 ## Chart 5: Scores rose while fewer colleges reported
 
 ```{r, plot-ch05-median-lines}
-#| echo: false
-#| message: false
-#| warning: false
-
 # Two lines: every college that reported in a given year (the set changes),
 # and only the colleges that reported in all three years (a fixed set).
 # The gap between them is the part of the rise that comes from which colleges report.
@@ -490,8 +475,6 @@ p <- reporting |>
 ```
 
 ```{r, saveplot-ch05-median-lines}
-#| message: false
-#| warning: false
 #| include: false
 
 save_plot_as_png(plot = p, file_name = "05-median-lines.png", width = 8, height = 5)
@@ -506,10 +489,6 @@ On its own, the teal line could be read as good news: students arriving at colle
 ## Chart 6: The colleges that stopped reporting were lower-scoring
 
 ```{r, plot-ch06-stopped-box}
-#| echo: false
-#| message: false
-#| warning: false
-
 # "Kept publishing" = the 730 colleges in Chart 5's fixed set. Chart 8 uses the
 # same colleges minus the 8 that reinstated a requirement (722).
 # "Missed a later year" includes some colleges that published again later.
@@ -556,8 +535,6 @@ p <- stopped |>
 ```
 
 ```{r, saveplot-ch06-stopped-box}
-#| message: false
-#| warning: false
 #| include: false
 
 save_plot_as_png(plot = p, file_name = "06-stopped-box.png", width = 8, height = 4.4)
@@ -571,33 +548,9 @@ The colleges that dropped out were not random, either. Of the 351, 291 had stopp
 
 From here on, the charts follow the same colleges over time, so changes in which colleges report cannot explain the results. The exact number differs a little from chart to chart because each one needs a different measure in both years: 741 colleges reported both ends of their score range (Chart 7), 722 reported an average in all three years (Chart 8), and admission rates and Pell shares are reported by nearly every college, whether or not it publishes scores (Charts 9 and 10).
 
-
 ## Chart 7: The low end of the range rose where scores were optional
 
 ```{r, plot-ch07-pctile-change}
-#| echo: false
-#| message: false
-#| warning: false
-
-# Groups used in Charts 7, 9 and 10: the two "dropped" groups combined, and the
-# 10 reinstated colleges set aside (too few to analyse). Same order and colours
-# in every chart: time order, darker = kept requiring scores longer.
-# The combined group uses mid teal because 807 of its 902 colleges are the
-# mid-teal "Dropped by 2021-22" group in Chart 4.
-group_order <- c("Not required in 2018-19", "Dropped the requirement", "Required all three years")
-group_cols  <- c("Not required in 2018-19"  = teal_light,
-                 "Dropped the requirement"  = teal_mid,
-                 "Required all three years" = unname(dhriti_cols["ink"]))
-add_group <- function(df) {
-  df |>
-    filter(timing != "Dropped, then reinstated") |>
-    mutate(group = case_when(
-      dropped                              ~ "Dropped the requirement",
-      timing == "Not required in 2018-19"  ~ "Not required in 2018-19",
-      timing == "Required all three years" ~ "Required all three years"
-    ))
-}
-
 pctile_cols <- c("p25_2018", "p25_2024", "p75_2018", "p75_2024")
 
 # one row per college and percentile, with the change from 2018-19 to 2024-25
@@ -668,8 +621,6 @@ p <- pctile_summary |>
 ```
 
 ```{r, saveplot-ch07-pctile-change}
-#| message: false
-#| warning: false
 #| include: false
 
 save_plot_as_png(plot = p, file_name = "07-pctile-change.png", width = 8, height = 4.2)
@@ -686,10 +637,6 @@ The low end is where selection should show up most. When sending a score is opti
 ## Chart 8: Scores rose where sending them was optional and fell where it was required
 
 ```{r, plot-ch08-timing-lines}
-#| echo: false
-#| message: false
-#| warning: false
-
 # Same colleges in every year: only those that published a score all three years
 timing_sat <- d |>
   filter(sat_all_years, timing != "Dropped, then reinstated") |>
@@ -738,14 +685,12 @@ p <- timing_sat |>
 ```
 
 ```{r, saveplot-ch08-timing-lines}
-#| message: false
-#| warning: false
 #| include: false
 
 save_plot_as_png(plot = p, file_name = "08-timing-lines.png", width = 8, height = 4.8)
 ```
 
-![](/pages/project/figs/08-timing-lines.png){width=90% fig-alt="Line chart of the mean change in published SAT since 2018-19 for four groups of colleges, with a 95% confidence interval bar at each point. Colleges that did not require scores in 2018-19 rise by about 32 points by 2024-25, and colleges that dropped the requirement by 2021-22 by about 19. Colleges that dropped it between 2021-22 and 2024-25 stay near zero (minus 6), and colleges that required scores in all three years fall by about 29. The intervals for the dropped-by-2021-22 group and the required group are far apart."}
+![](/pages/project/figs/08-timing-lines.png){width=90% fig-alt="Line chart of the mean change in published SAT since 2018-19 for four groups of colleges, with a shaded 95% confidence interval for each group. Colleges that did not require scores in 2018-19 rise by about 32 points by 2024-25, and colleges that dropped the requirement by 2021-22 by about 19. Colleges that dropped it between 2021-22 and 2024-25 stay near zero (minus 6), and colleges that required scores in all three years fall by about 29. The intervals for the dropped-by-2021-22 group and the required group are far apart."}
 
 This chart follows the 722 colleges that published an average SAT in all three years and splits them by when they stopped requiring scores. It uses means rather than medians so that each group can carry a confidence interval. The groups end up far apart. Colleges that dropped the requirement by 2021-22 gained an average of 19 points by 2024-25. Colleges that required scores in all three years lost 29. The confidence intervals for these two groups do not come close to overlapping.
 
@@ -753,7 +698,7 @@ The colleges that required scores in all three years are the benchmark. Every st
 
 On average, the group that rose most never changed its policy at all. Colleges that already did not require scores before the pandemic gained an average of 32 points. Its interval is wider because the group is small (77 colleges), but it sits well above zero. (Every college in this chart publishes an average, so these are test-optional colleges, not test-blind ones.) That suggests the policy switch itself is not the main cause. What changed after 2020 is that not sending a score became normal, even at colleges that had allowed it for years. Wherever students could leave a score out, more of them seem to have done so, and the ones who left them out were mostly the lower scorers.
 
-The 77 colleges that dropped the requirement between 2021-22 and 2024-25 and published a score every year are the hardest case. (The full group in Chart 4 has 95 colleges; the other 18 skipped publishing in at least one year.) Their average ended slightly below where it started (−6). But compare what happened after they switched. From 2021-22 to 2024-25, their average fell by about 2 points, while the still-required colleges fell by about 15. Relative to colleges that kept the requirement, the late switchers gained roughly 14 points once scores became optional. This comparison is weaker than it looks, though: the two groups were already moving differently before the late switchers changed policy (−4 versus −14 by 2021-22), so the gap may not be caused by the switch alone.
+The 77 colleges that dropped the requirement between 2021-22 and 2024-25 are the hardest case. Their average ended slightly below where it started (−6). But after they switched, it fell by only about 2 points, while the still-required colleges fell by about 15. That gap is suggestive, not conclusive: the two groups were already moving apart before the switch (−4 versus −14 by 2021-22).
 
 # Part 4: What else changed, and what didn't
 
@@ -762,10 +707,6 @@ Higher reported scores could also have a simpler cause: colleges becoming pickie
 ## Chart 9: Colleges got easier to get into, not harder
 
 ```{r, plot-ch09-admit-change}
-#| echo: false
-#| message: false
-#| warning: false
-
 admit <- wide |>
   add_group() |>
   filter(!is.na(adm_rate_2018), !is.na(adm_rate_2024)) |>
@@ -839,14 +780,12 @@ p <- admit |>
 ```
 
 ```{r, saveplot-ch09-admit-change}
-#| message: false
-#| warning: false
 #| include: false
 
 save_plot_as_png(plot = p, file_name = "09-admit-change.png", width = 9, height = 5.4)
 ```
 
-![](/pages/project/figs/09-admit-change.png){width=95% fig-alt="Three scatter plots, one per group, with each college's 2018-19 admission rate on the x axis and its change in admission rate by 2024-25 on the y axis, a zero line and a dashed median line labelled with its value. Above zero means easier to get into. Did not require scores in 2018-19 (309 colleges): median change plus 3.5 points, 61% got easier. Dropped the requirement (902 colleges): median plus 4.8 points, 66% got easier. Required scores in all three years (52 colleges): median minus 0.8 points, 48% got easier. In the dropped group, most of the colleges with admission rates below 25% became harder to get into."}
+![](/pages/project/figs/09-admit-change.png){width=95% fig-alt="Three scatter plots, one per group, with each college's 2018-19 admission rate on the x axis and its change in admission rate by 2024-25 on the y axis, a zero line and a dashed median line, with the median given in each panel's corner. Above zero means easier to get into. Did not require scores in 2018-19 (309 colleges): median change plus 3.5 points, 61% got easier. Dropped the requirement (902 colleges): median plus 4.8 points, 66% got easier. Required scores in all three years (52 colleges): median minus 0.8 points, 48% got easier. In the dropped group, most of the colleges with admission rates below 25% became harder to get into."}
 
 If test-optional colleges had become more selective, admitting a smaller share of applicants, higher scores could simply reflect stronger admitted students. The opposite happened. Of the 902 colleges that dropped the requirement, 66% admitted a larger share of applicants in 2024-25 than in 2018-19, and the median college's admission rate rose by 4.8 percentage points. Colleges that did not require scores even in 2018-19 moved the same way: 61% became easier to get into, with a median rise of 3.5 points. Among the 52 colleges that required scores in all three years, admission rates barely moved: about half rose (48%), and the median change was −0.8 points.
 
@@ -857,10 +796,6 @@ So colleges that dropped the requirement became easier to get into, yet reported
 ## Chart 10: Low-income enrollment changed by similar amounts everywhere
 
 ```{r, plot-ch10-pell-dots}
-#| echo: false
-#| message: false
-#| warning: false
-
 pell <- wide |>
   add_group() |>
   mutate(change = pctpell_2024 - pctpell_2018) |>
@@ -889,9 +824,8 @@ p <- pell |>
   geom_vline(xintercept = 0, colour = dhriti_cols["muted"], linewidth = 0.5) +
   ggbeeswarm::geom_quasirandom(aes(colour = group), orientation = "y", width = 0.32,
                                size = 0.9, alpha = 0.6) +
-  geom_errorbarh(data = pell_summary, aes(xmin = q1, xmax = q3, y = group_label),
-                 inherit.aes = FALSE, height = 0, linewidth = 2.2,
-                 colour = dhriti_cols["ink"]) +
+  geom_segment(data = pell_summary, aes(x = q1, xend = q3, y = group_label, yend = group_label),
+               inherit.aes = FALSE, linewidth = 2.2, colour = dhriti_cols["ink"]) +
   geom_point(data = pell_summary, aes(x = med, y = group_label), inherit.aes = FALSE,
              shape = 21, size = 3.2, fill = "white", colour = dhriti_cols["ink"], stroke = 1) +
   geom_label(data = pell_summary,
@@ -916,8 +850,6 @@ p <- pell |>
 ```
 
 ```{r, saveplot-ch10-pell-dots}
-#| message: false
-#| warning: false
 #| include: false
 
 save_plot_as_png(plot = p, file_name = "10-pell-dots.png", width = 8, height = 4.8)

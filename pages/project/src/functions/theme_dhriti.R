@@ -68,5 +68,6 @@ theme_dhriti <- function(base_size = 12,
     )
   if (grid == "y") t <- t + theme(panel.grid.major.x = element_blank())
   if (grid == "x") t <- t + theme(panel.grid.major.y = element_blank())
+  if (grid == "none") t <- t + theme(panel.grid.major = element_blank())
   t
 }
