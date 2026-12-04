@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>The scores got better because fewer people sent them</title>
+<title>The Changing Landscape of Standardized Testing in College Admissions</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -42,7 +42,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-566fa31a5fc7906992a6446897b86be0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-a0315aca59df83069afaed5dab3b4707.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -94,6 +94,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../../files/resume.pdf"> 
 <span class="menu-text">Resume</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../now.html"> 
+<span class="menu-text">Now</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Project</span>
@@ -106,6 +110,10 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="../../pages/project/page01.html">
  <span class="dropdown-text">The data story</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../pages/project/design.html">
+ <span class="dropdown-text">Design &amp; references</span></a>
   </li>  
     </ul>
   </li>
@@ -143,8 +151,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">The scores got better because fewer people sent them</h1>
-<p class="subtitle lead">What test-optional admissions did to the SAT numbers colleges publish</p>
+<h1 class="title">The Changing Landscape of Standardized Testing in College Admissions</h1>
+<p class="subtitle lead">Research motivation, data sources and analytical approach</p>
 </div>
 
 
@@ -161,62 +169,69 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Until recently, applying to a four-year college in the United States meant sending an SAT or ACT score. In 2018-19, three out of four colleges in this project required one. When testing centers closed in the spring of 2020, hundreds of colleges suspended the requirement within months, and most never brought it back. By 2024-25, only about one college in twenty still required a score.</p>
-<p>This matters because of a number most colleges still publish: the average SAT score of the students they admit. Rankings, guidebooks and families use it to judge how selective a college is and how strong its students are. When a score is required, that average covers everyone admitted. When it is optional, it covers only the students who chose to send a score, and applicants tend to send scores that help them. A college’s published average can rise even if its students have not changed at all.</p>
-<p>This project tracks that shift across more than a thousand colleges. It shows how common testing was before the pandemic, how quickly requirements disappeared, what happened to the averages colleges reported afterward, and whether anything else about those colleges changed enough to explain it.</p>
+<p>Before the COVID-19 pandemic, submitting an SAT or ACT score was a standard part of applying to a four-year college in the United States. In 2018–19, three out of four colleges in this project required one. By 2021–22, testing requirements had become rare, and by 2024–25, only about one college in twenty still required a score.</p>
+<p>This matters because published SAT averages are often used by families, guidebooks and rankings to assess colleges and their students. When submitting a score becomes optional, students with stronger scores may be more inclined to report them. A college’s published average can therefore rise even without a corresponding improvement in students’ academic performance.</p>
+<p>This project tracks that shift across 1,273 colleges. It examines how common testing was before the pandemic, how quickly requirements disappeared, what happened to published SAT averages afterward, and whether changes in admission rates or socioeconomic composition offer alternative explanations.</p>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">The question</h2>
-<p>When colleges stopped requiring SAT or ACT scores, did the average SAT they publish go up? And does the pattern look like stronger entering classes, or like a smaller and more selective group of students choosing to report their scores?</p>
-<p>The comparison that answers this is between colleges where sending a score was optional and colleges that kept requiring one. Both groups went through the same pandemic and the same changes in who applied to college. If published averages rose only where sending a score was optional, the most likely reason is who sent scores, not who was admitted.</p>
+<p>When colleges stopped requiring SAT or ACT scores, did the average SAT they published go up? And does the pattern look like stronger entering classes, or like a smaller and more selective group of students choosing to report their scores?</p>
+<p>To investigate this, I compare colleges that stopped requiring scores with those that retained their requirements. If selective score submission contributed to rising published averages, we might expect larger increases at colleges where testing became optional.</p>
+<p>These comparisons cannot establish a causal effect, but they can help assess whether the observed patterns are consistent with changes in score submission and reporting.</p>
 </section>
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The data</h2>
 <p>The data come from the U.S. Department of Education’s <a href="https://collegescorecard.ed.gov/">College Scorecard</a>, pulled with the <code>rscorecard</code> R package. I use three academic years: 2018-19, before the pandemic; 2021-22, the first full admissions cycle after it began; and 2024-25, the most recent year available.</p>
 <p>The analysis sample is 1,273 public and private nonprofit colleges that grant bachelor’s degrees. To be included, a college had to enroll at least 200 undergraduates in every year, could not be a special-focus institution (such as a standalone seminary or art school), and had to report a test policy in all three years. I also dropped the 2 colleges that went the other way and started requiring scores, since they are too few to analyze.</p>
-<p>Each college’s test policy comes from the Scorecard variable <code>ADMCON7</code>, which records whether a college requires test scores, makes them optional, or does not consider them at all. I call the last category “test-blind.” From the policy each college reported in the three years, I sort colleges into five groups by when they stopped requiring scores:</p>
+<p>Each college’s test policy comes from the Scorecard variable <code>ADMCON7</code>. I group the reported policies into three categories: required, optional (including recommended), and test-blind. The last category refers to scores being neither required nor recommended, rather than necessarily excluded from consideration. From the policies reported in the three observed years, I sort colleges into five groups according to when they stopped requiring scores:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 40%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Group</th>
-<th style="text-align: left;">What it means</th>
+<th>Group</th>
+<th>What it means</th>
 <th style="text-align: right;">Colleges</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Already test-free in 2018</td>
-<td style="text-align: left;">Did not require scores even before the pandemic</td>
+<td>Not required in 2018-19</td>
+<td>Did not require scores before the pandemic</td>
 <td style="text-align: right;">309</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Switched by 2021</td>
-<td style="text-align: left;">Required scores in 2018-19, not in 2021-22 or 2024-25</td>
+<td>Dropped by 2021-22</td>
+<td>Required scores in 2018-19, but not in either later year</td>
 <td style="text-align: right;">807</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Switched 2021-2024</td>
-<td style="text-align: left;">Still required scores in 2021-22, dropped them by 2024-25</td>
+<td>Dropped 2021-22 to 2024-25</td>
+<td>Still required scores in 2021-22, but not in 2024-25</td>
 <td style="text-align: right;">95</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Still required</td>
-<td style="text-align: left;">Required scores in all three years</td>
+<td>Required all three years</td>
+<td>Required scores in all three observed years</td>
 <td style="text-align: right;">52</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Reinstated</td>
-<td style="text-align: left;">Dropped the requirement by 2021-22, brought it back by 2024-25</td>
+<td>Dropped, then reinstated</td>
+<td>Did not require scores in 2021-22, but required them again in 2024-25</td>
 <td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>1,273</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Not every college publishes an average SAT, and some stop or start publishing from one year to the next. That turns out to matter, so the score charts handle it in steps. One chart shows every college that reported a score in each year. The next shows which colleges dropped out of reporting. The charts after that follow the same colleges over time, so their changes come from colleges changing their numbers, not from colleges entering or leaving the data. These are the 730 colleges that published an average SAT in all three years, or, for the score-range chart, the colleges that published their 25th and 75th percentile scores in both 2018-19 and 2024-25.</p>
-<p>Everything here can be reproduced from the raw pull. The cleaning script, <code>data_cleaning.R</code>, reads <code>scorecard_raw.Rds</code> and writes <code>scorecard_cleaned.Rds</code>. Rendering the pages does not call the Scorecard API.</p>
+<p>Not every college publishes an average SAT, and some stop or start reporting from one year to the next. That turns out to matter, so the score charts handle it in steps. First, I compare all reporting colleges with a fixed group of institutions, then examine which colleges missed later reporting years.</p>
+<p>The fixed reporting sample consists of 730 colleges that published an average SAT in all three years. Subsequent comparisons use colleges with the relevant measures available in each observation period. The 10 colleges that reinstated requirements are excluded from later policy-group comparisons because of their small number.</p>
+<p>The number of colleges therefore varies across charts, but each comparison of changes within institutions uses the same colleges at both endpoints.</p>
 </section>
 <section id="how-to-read-this-project" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-read-this-project">How to read this project</h2>

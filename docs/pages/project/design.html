@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Design &amp; References</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-a0315aca59df83069afaed5dab3b4707.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Dhriti Sonthalia</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../files/resume.pdf"> 
+<span class="menu-text">Resume</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../now.html"> 
+<span class="menu-text">Now</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Project</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-project">    
+        <li>
+    <a class="dropdown-item" href="../../pages/project/index.html">
+ <span class="dropdown-text">Introduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../pages/project/page01.html">
+ <span class="dropdown-text">The data story</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../pages/project/design.html">
+ <span class="dropdown-text">Design &amp; references</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/dsonthalia73"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/dhritisonthalia/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:dsonthalia73@cmc.edu"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-visual-system" id="toc-the-visual-system" class="nav-link active" data-scroll-target="#the-visual-system">The visual system</a>
+  <ul class="collapse">
+  <li><a href="#colour-tokens" id="toc-colour-tokens" class="nav-link" data-scroll-target="#colour-tokens">Colour tokens</a></li>
+  <li><a href="#one-hue-ordered-by-lightness" id="toc-one-hue-ordered-by-lightness" class="nav-link" data-scroll-target="#one-hue-ordered-by-lightness">One hue, ordered by lightness</a></li>
+  <li><a href="#type-and-text" id="toc-type-and-text" class="nav-link" data-scroll-target="#type-and-text">Type and text</a></li>
+  </ul></li>
+  <li><a href="#chart-by-chart" id="toc-chart-by-chart" class="nav-link" data-scroll-target="#chart-by-chart">Chart by chart</a></li>
+  <li><a href="#principles-and-the-research-behind-them" id="toc-principles-and-the-research-behind-them" class="nav-link" data-scroll-target="#principles-and-the-research-behind-them">Principles and the research behind them</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a>
+  <ul class="collapse">
+  <li><a href="#data-and-tools" id="toc-data-and-tools" class="nav-link" data-scroll-target="#data-and-tools">Data and tools</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Design &amp; References</h1>
+<p class="subtitle lead">How the charts in this project were built, and the research behind each choice</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Every chart in <a href="../../pages/project/page01.html">the data story</a> went through the same question: what is the one thing a reader should take away, and which encoding makes that easiest to see without overstating it? This page records the answers. It covers the visual system shared by all ten charts, the reasoning behind each chart’s form, and the perception research from PSYC167 that shaped those decisions.</p>
+<section id="the-visual-system" class="level2">
+<h2 class="anchored" data-anchor-id="the-visual-system">The visual system</h2>
+<section id="colour-tokens" class="level3">
+<h3 class="anchored" data-anchor-id="colour-tokens">Colour tokens</h3>
+<p>The charts use the same palette as the rest of this site, defined once in <code>styles/custom.scss</code> and mirrored in the R theme <code>theme_dhriti()</code> so that a chart and the page around it never disagree.</p>
+<div class="swatches">
+<div class="swatch">
+<p><span class="chip" style="background:#18203a"></span> <strong>Ink</strong> <code>#18203a</code><br>Titles, the “required” group, emphasis</p>
+</div>
+<div class="swatch">
+<p><span class="chip" style="background:#2c3348"></span> <strong>Body</strong> <code>#2c3348</code><br>Running text and labels</p>
+</div>
+<div class="swatch">
+<p><span class="chip" style="background:#586074"></span> <strong>Muted</strong> <code>#586074</code><br>Subtitles, axes, captions</p>
+</div>
+<div class="swatch">
+<p><span class="chip" style="background:#0b6b63"></span> <strong>Teal</strong> <code>#0b6b63</code><br>The focal group or primary accent</p>
+</div>
+<div class="swatch">
+<p><span class="chip" style="background:#d99a1e"></span> <strong>Marigold</strong> <code>#d99a1e</code><br>Small markers only, never text</p>
+</div>
+<div class="swatch">
+<p><span class="chip chip-outline" style="background:#b9bfcb"></span> <strong>Grey</strong> <code>#b9bfcb</code><br>De-emphasised context</p>
+</div>
+</div>
+</section>
+<section id="one-hue-ordered-by-lightness" class="level3">
+<h3 class="anchored" data-anchor-id="one-hue-ordered-by-lightness">One hue, ordered by lightness</h3>
+<p>Four of the five groups of colleges have a natural ordering, from colleges that already did not require scores in 2018-19 to colleges that required scores in all three observed years. These groups use a predominantly teal palette ordered by lightness, with the darkest shade representing colleges that retained testing requirements across all three observations. The reinstated group is treated separately because its policy trajectory does not fit this ordering.</p>
+<div class="ramp">
+<p><span class="ramp-step" style="background:#99C4BF;color:#18203a">Not required in 2018-19</span> <span class="ramp-step" style="background:#559790;color:#ffffff">Dropped by 2021-22</span> <span class="ramp-step" style="background:#0b6b63;color:#ffffff">Dropped 2021-22 to 2024-25</span> <span class="ramp-step" style="background:#18203a;color:#ffffff">Required all three years</span></p>
+</div>
+<p>Adjacent colours differ substantially in perceptual lightness. This reduces reliance on hue discrimination and helps preserve the ordering for readers with colour-vision deficiencies or those viewing the charts in greyscale. Direct labels provide an additional visual cue. The 10 colleges that reinstated a requirement are drawn in light grey because they appear only as context. When Charts 7, 9 and 10 merge the two “dropped” groups, the merged group takes the middle teal, since 807 of its 902 colleges come from the “Dropped by 2021-22” group.</p>
+<p>Keeping the same order and colours across Charts 4, 7, 8, 9 and 10 means a reader learns the mapping once, rather than decoding a new legend on every chart.</p>
+</section>
+<section id="type-and-text" class="level3">
+<h3 class="anchored" data-anchor-id="type-and-text">Type and text</h3>
+<p>Headings use Bricolage Grotesque and body text uses Source Serif 4, on the site and in the charts. Every chart follows the same text conventions:</p>
+<ul>
+<li><strong>The title states the finding</strong> in one line (“Only 52 colleges required scores in all three years”), not the variables plotted.</li>
+<li><strong>The subtitle carries the key numbers</strong> or the measure, also in one line.</li>
+<li><strong>Labels sit on the data</strong> wherever possible, so readers don’t have to match colours against a separate legend.</li>
+<li><strong>Captions and annotations appear only when needed</strong> to prevent a likely misreading, such as noting that values beyond a limit are drawn at the edge.</li>
+<li><strong>Every figure has alt text</strong> that describes the chart’s form and states its numbers, so the argument survives without the image.</li>
+</ul>
+</section>
+</section>
+<section id="chart-by-chart" class="level2">
+<h2 class="anchored" data-anchor-id="chart-by-chart">Chart by chart</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 22%">
+<col style="width: 54%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Chart</th>
+<th>Form</th>
+<th>Why this form</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Testing was the norm</strong></td>
+<td>Tile map, one equal square per state</td>
+<td>A geographic map would let large western states dominate and shrink New England, which is the region the chart is about. Equal tiles give every state the same visual weight. Darker means a higher share requiring scores, matching readers’ default expectation for light backgrounds. Each tile is labelled with its value, which offsets the single-hue ramp’s weakness for reading exact values.</td>
+</tr>
+<tr class="even">
+<td><strong>2. What reported scores looked like then</strong></td>
+<td>Beeswarm, one dot per college</td>
+<td>Shows the whole distribution of 1,081 published averages instead of a single summary bar. The middle half is drawn in ink and the tails in grey, so the eye goes to the typical range first. A marigold line marks the median.</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Requirements collapsed</strong></td>
+<td>100% stacked bars, three years</td>
+<td>The message is part-to-whole change. “Required” sits at the bottom so its decline is read against a common baseline, the most accurate judgement type. The upper segments do not share a baseline, so they carry direct percentage labels.</td>
+</tr>
+<tr class="even">
+<td><strong>4. Colleges switched at different times</strong></td>
+<td>Horizontal bars, in time order</td>
+<td>Bars are ordered by when colleges stopped requiring scores, not by size, because the message is a sequence rather than a ranking. A bracket groups the two “dropped” bars to show the 902-college group used later.</td>
+</tr>
+<tr class="odd">
+<td><strong>5. Scores rose while fewer colleges reported</strong></td>
+<td>Two lines with the gap shaded</td>
+<td>A line graph communicates trends across the three observed years. Comparing all reporting colleges with the fixed set of 730 illustrates how changes in the reporting sample may influence the overall median. The y-axis is deliberately chosen to avoid exaggerating relatively small changes in SAT scores.</td>
+</tr>
+<tr class="even">
+<td><strong>6. Colleges that missed later reporting years had lower scores</strong></td>
+<td>Jittered dots with box plots</td>
+<td>Shows differences in the location, spread and overlap of the two distributions rather than relying on medians alone. Colleges that missed a later reporting year are highlighted in teal.</td>
+</tr>
+<tr class="odd">
+<td><strong>7. Both ends of the score range shifted</strong></td>
+<td>Connected dot plot</td>
+<td>Positions on a common scale with a zero line make “rose” versus “fell” immediate. Low and high ends use different colours, joined by a segment per group.</td>
+</tr>
+<tr class="even">
+<td><strong>8. Scores rose where tests went optional</strong></td>
+<td>Lines with 95% confidence bands</td>
+<td>Follows the same colleges over time, with uncertainty drawn as bands rather than error bars. Groups are labelled at the line ends.</td>
+</tr>
+<tr class="odd">
+<td><strong>9. Admission rates generally rose at test-optional colleges</strong></td>
+<td>Faceted scatterplots</td>
+<td>Plotting changes rather than raw admission rates makes the direction and magnitude of institutional changes easier to identify. Panels share consistent axis scales, allowing their zero lines and medians to be compared directly.</td>
+</tr>
+<tr class="even">
+<td><strong>10. Pell shares changed by similar amounts</strong></td>
+<td>Beeswarm rows with median and middle half</td>
+<td>Individual dots preserve the observed distribution, particularly for the smaller group of colleges that retained testing requirements. The median and interquartile range provide additional summaries for comparison.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="principles-and-the-research-behind-them" class="level2">
+<h2 class="anchored" data-anchor-id="principles-and-the-research-behind-them">Principles and the research behind them</h2>
+<p><strong>Use position before length, angle or area.</strong> Cleveland and McGill (1984) ranked the elementary judgements people make when reading charts and found that comparing positions along a common scale is the most accurate. Heer and Bostock (2010) replicated that ranking with crowdsourced participants. Most charts here therefore encode the key comparison as position on a shared axis: dot plots in Charts 7 and 10, lines in Charts 5 and 8, and the baseline segment in Chart 3.</p>
+<p><strong>Don’t use bars for averages.</strong> Newman and Scholl (2012) showed that people judge values inside a bar as more likely than values just outside it, even when the bar shows a mean. Correll and Gleicher (2014) found that error bars on bar charts invite the same misreading. Medians and means in this project are drawn as points, lines or marked positions, never as bar heights, and Chart 8 shows uncertainty as shaded bands.</p>
+<p><strong>Lines for trends, bars for discrete comparisons.</strong> Zacks and Tversky (1999) found that readers describe line graphs as trends and bar graphs as comparisons between separate items. Line charts are used only where the message is change over time (Charts 5 and 8). Bars are used for counts and shares of distinct groups (Charts 3 and 4).</p>
+<p><strong>Show the distribution, not just the summary.</strong> People extract averages, ranges and outliers from collections of marks quickly (Szafir et al., 2016), so showing every college lets readers check a summary against the data behind it. Charts 2, 6 and 10 plot one mark per college.</p>
+<p><strong>Choose the axis range deliberately.</strong> A range set just around the data can exaggerate small effects, while an excessively broad range can obscure meaningful differences (Pandey et al., 2015; Witt, 2019). Witt’s research suggests that axis ranges of approximately 1.5 standard deviations can improve effect-size perception in contexts involving standardized effects. Chart 5 adapts this principle to the distribution of published SAT averages. Charts 7, 9 and 10 plot changes against an explicit zero line instead of raw levels.</p>
+<p><strong>Arrangement shapes the message.</strong> Fygenson et al.&nbsp;(2024) found that ordering bars invites ranking messages, while spacing and colour invite grouping messages. Chart 4 orders bars by time to avoid an unintended ranking and uses a bracket for grouping. All group charts keep the same top-to-bottom order.</p>
+<p><strong>Align what should be compared.</strong> Matlen et al.&nbsp;(2020) showed that visual comparison is faster and more accurate when the matching parts of two displays are directly aligned. The panels in Chart 9 share a y-axis side by side, and the rows in Charts 7 and 10 share an x-axis, so equivalent values line up.</p>
+<p><strong>Colour: light-to-dark for ordered data, no rainbows.</strong> Liu and Heer (2018) found that rainbow colourmaps performed poorly for reading quantitative values. Schloss et al.&nbsp;(2019) found that on light backgrounds people expect darker colours to mean more. Chart 1’s map and the group ramp both run light to dark in a single hue. Liu and Heer also found that multi-hue ramps support finer value judgements than single-hue ones; the single hue was kept for consistency with the site, and direct value labels make up for the lost precision.</p>
+<p><strong>Tell readers what to see.</strong> Readers who already know a pattern overestimate how obvious it is to others (Xiong et al., 2020), and charts are explored over time rather than taken in at a glance, so viewers can miss even a conspicuous pattern they aren’t looking for (Boger et al., 2021). Titles and text also largely determine what people recall about a chart (Borkin et al., 2016). Each title therefore states the finding, and highlight colour directs attention to the marks that support it.</p>
+<p><strong>Lower the barriers to reading.</strong> Nobre et al.&nbsp;(2024) found that people misread charts by confusing labels with data values and by misreading visual channels. Direct labels, plain-language axis titles and full alt text reduce the number of places where a reader can go wrong.</p>
+<p><strong>Investigate the data behind apparent patterns.</strong> McNutt et al.&nbsp;(2020) describe visualization mirages as apparently meaningful patterns that become questionable when the underlying data or analytical process is examined more closely. Charts 5 and 6 investigate this possibility by comparing changing and fixed reporting samples and examining the baseline scores of colleges that missed later reporting years. The comparison illustrates why changes in an aggregate statistic should not automatically be interpreted as changes in the underlying population.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div class="ref-list">
+<p>Boger, T., Most, S. B., &amp; Franconeri, S. L. (2021). Jurassic Mark: Inattentional blindness for a datasaurus reveals that visualizations are explored, not seen. In <em>2021 IEEE Visualization Conference (VIS)</em>. IEEE.</p>
+<p>Borkin, M. A., Bylinskii, Z., Kim, N. W., Bainbridge, C. M., Yeh, C. S., Borkin, D., Pfister, H., &amp; Oliva, A. (2016). Beyond memorability: Visualization recognition and recall. <em>IEEE Transactions on Visualization and Computer Graphics, 22</em>(1), 519–528.</p>
+<p>Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. <em>Journal of the American Statistical Association, 79</em>(387), 531–554.</p>
+<p>Correll, M., &amp; Gleicher, M. (2014). Error bars considered harmful: Exploring alternate encodings for mean and error. <em>IEEE Transactions on Visualization and Computer Graphics, 20</em>(12), 2142–2151.</p>
+<p>Fygenson, R., Franconeri, S., &amp; Bertini, E. (2024). The arrangement of marks impacts afforded messages: Ordering, partitioning, spacing, and coloring in bar charts. <em>IEEE Transactions on Visualization and Computer Graphics, 30</em>(1). https://doi.org/10.1109/TVCG.2023.3326590</p>
+<p>Heer, J., &amp; Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design. In <em>Proceedings of the SIGCHI Conference on Human Factors in Computing Systems</em> (pp.&nbsp;203–212). ACM.</p>
+<p>Liu, Y., &amp; Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps. In <em>Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems</em>. ACM.</p>
+<p>Matlen, B. J., Gentner, D., &amp; Franconeri, S. L. (2020). Spatial alignment facilitates visual comparison. <em>Journal of Experimental Psychology: Human Perception and Performance, 46</em>(5), 443–457. https://doi.org/10.1037/xhp0000726</p>
+<p>McNutt, A., Kindlmann, G., &amp; Correll, M. (2020). Surfacing visualization mirages. In <em>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems</em>. ACM. <a href="https://arxiv.org/abs/2001.02316">Paper</a>.</p>
+<p>Newman, G. E., &amp; Scholl, B. J. (2012). Bar graphs depicting averages are perceptually misinterpreted: The within-the-bar bias. <em>Psychonomic Bulletin &amp; Review, 19</em>(4), 601–607.</p>
+<p>Nobre, C., Zhu, K., Mörth, E., Pfister, H., &amp; Beyer, J. (2024). Reading between the pixels: Investigating the barriers to visualization literacy. In <em>Proceedings of the CHI Conference on Human Factors in Computing Systems</em>. ACM. https://doi.org/10.1145/3613904.3642760</p>
+<p>Pandey, A. V., Rall, K., Satterthwaite, M. L., Nov, O., &amp; Bertini, E. (2015). How deceptive are deceptive visualizations? An empirical analysis of common distortion techniques. In <em>Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems</em> (pp.&nbsp;1469–1478). ACM.</p>
+<p>Schloss, K. B., Gramazio, C. C., Silverman, A. T., Parker, M. L., &amp; Wang, A. S. (2019). Mapping color to meaning in colormap data visualizations. <em>IEEE Transactions on Visualization and Computer Graphics, 25</em>(1), 810–819.</p>
+<p>Szafir, D. A., Haroz, S., Gleicher, M., &amp; Franconeri, S. (2016). Four types of ensemble coding in data visualizations. <em>Journal of Vision, 16</em>(5), 11.</p>
+<p>Witt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis. <em>Meta-Psychology, 3</em>. https://doi.org/10.15626/MP.2018.895</p>
+<p>Xiong, C., van Weelden, L., &amp; Franconeri, S. (2020). The curse of knowledge in visual data communication. <em>IEEE Transactions on Visualization and Computer Graphics, 26</em>(12), 3051–3062.</p>
+<p>Zacks, J., &amp; Tversky, B. (1999). Bars and lines: A study of graphic communication. <em>Memory &amp; Cognition, 27</em>(6), 1073–1079.</p>
+</div>
+<section id="data-and-tools" class="level3">
+<h3 class="anchored" data-anchor-id="data-and-tools">Data and tools</h3>
+<p><strong>Primary data source:</strong> U.S. Department of Education, <a href="https://collegescorecard.ed.gov/">College Scorecard</a>.</p>
+<p><strong>Data documentation:</strong> <a href="https://collegescorecard.ed.gov/data/">College Scorecard data and documentation</a>.</p>
+<p><strong>Admissions reporting methodology:</strong> National Center for Education Statistics, <a href="https://nces.ed.gov/ipeds/">Integrated Postsecondary Education Data System (IPEDS)</a>.</p>
+<p><strong>Data acquisition:</strong> College Scorecard data were accessed through the <code>rscorecard</code> R package.</p>
+<p><strong>Analysis and visualization:</strong> Data were cleaned and analysed in R. Charts were built using <code>ggplot2</code> and <code>ggbeeswarm</code>, with a custom theme to maintain visual consistency across the project.</p>
+<p><strong>Website:</strong> The website was built using <a href="https://quarto.org/">Quarto</a> and published through GitHub Pages.</p>
+<p><a href="../../pages/project/page01.html">← The data story</a> · <a href="../../pages/project/index.html">Introduction</a></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

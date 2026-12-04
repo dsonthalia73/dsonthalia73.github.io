@@ -1,0 +1,171 @@
+---
+title: "Design & References"
+subtitle: "How the charts in this project were built, and the research behind each choice"
+toc: true
+toc-location: right
+toc-title: "On this page"
+---
+
+Every chart in [the data story](page01.qmd) went through the same question: what is the one thing a reader should take away, and which encoding makes that easiest to see without overstating it? This page records the answers. It covers the visual system shared by all ten charts, the reasoning behind each chart's form, and the perception research from PSYC167 that shaped those decisions.
+
+## The visual system
+
+### Colour tokens
+
+The charts use the same palette as the rest of this site, defined once in `styles/custom.scss` and mirrored in the R theme `theme_dhriti()` so that a chart and the page around it never disagree.
+
+::: {.swatches}
+
+::: {.swatch}
+[]{.chip style="background:#18203a"}
+**Ink** `#18203a`<br>Titles, the "required" group, emphasis
+:::
+
+::: {.swatch}
+[]{.chip style="background:#2c3348"}
+**Body** `#2c3348`<br>Running text and labels
+:::
+
+::: {.swatch}
+[]{.chip style="background:#586074"}
+**Muted** `#586074`<br>Subtitles, axes, captions
+:::
+
+::: {.swatch}
+[]{.chip style="background:#0b6b63"}
+**Teal** `#0b6b63`<br>The focal group or primary accent
+:::
+
+::: {.swatch}
+[]{.chip style="background:#d99a1e"}
+**Marigold** `#d99a1e`<br>Small markers only, never text
+:::
+
+::: {.swatch}
+[]{.chip .chip-outline style="background:#b9bfcb"}
+**Grey** `#b9bfcb`<br>De-emphasised context
+:::
+
+:::
+
+### One hue, ordered by lightness
+
+Four of the five groups of colleges have a natural ordering, from colleges that already did not require scores in 2018-19 to colleges that required scores in all three observed years. These groups use a predominantly teal palette ordered by lightness, with the darkest shade representing colleges that retained testing requirements across all three observations. The reinstated group is treated separately because its policy trajectory does not fit this ordering.
+
+::: {.ramp}
+[Not required in 2018-19]{.ramp-step style="background:#99C4BF;color:#18203a"}
+[Dropped by 2021-22]{.ramp-step style="background:#559790;color:#ffffff"}
+[Dropped 2021-22 to 2024-25]{.ramp-step style="background:#0b6b63;color:#ffffff"}
+[Required all three years]{.ramp-step style="background:#18203a;color:#ffffff"}
+:::
+
+Adjacent colours differ substantially in perceptual lightness. This reduces reliance on hue discrimination and helps preserve the ordering for readers with colour-vision deficiencies or those viewing the charts in greyscale. Direct labels provide an additional visual cue. The 10 colleges that reinstated a requirement are drawn in light grey because they appear only as context. When Charts 7, 9 and 10 merge the two "dropped" groups, the merged group takes the middle teal, since 807 of its 902 colleges come from the "Dropped by 2021-22" group.
+
+Keeping the same order and colours across Charts 4, 7, 8, 9 and 10 means a reader learns the mapping once, rather than decoding a new legend on every chart.
+
+### Type and text
+
+Headings use Bricolage Grotesque and body text uses Source Serif 4, on the site and in the charts. Every chart follows the same text conventions:
+
+- **The title states the finding** in one line ("Only 52 colleges required scores in all three years"), not the variables plotted.
+- **The subtitle carries the key numbers** or the measure, also in one line.
+- **Labels sit on the data** wherever possible, so readers don't have to match colours against a separate legend.
+- **Captions and annotations appear only when needed** to prevent a likely misreading, such as noting that values beyond a limit are drawn at the edge.
+- **Every figure has alt text** that describes the chart's form and states its numbers, so the argument survives without the image.
+
+## Chart by chart
+
+| Chart | Form | Why this form |
+|---|---|---|
+| **1. Testing was the norm** | Tile map, one equal square per state | A geographic map would let large western states dominate and shrink New England, which is the region the chart is about. Equal tiles give every state the same visual weight. Darker means a higher share requiring scores, matching readers' default expectation for light backgrounds. Each tile is labelled with its value, which offsets the single-hue ramp's weakness for reading exact values. |
+| **2. What reported scores looked like then** | Beeswarm, one dot per college | Shows the whole distribution of 1,081 published averages instead of a single summary bar. The middle half is drawn in ink and the tails in grey, so the eye goes to the typical range first. A marigold line marks the median. |
+| **3. Requirements collapsed** | 100% stacked bars, three years | The message is part-to-whole change. "Required" sits at the bottom so its decline is read against a common baseline, the most accurate judgement type. The upper segments do not share a baseline, so they carry direct percentage labels. |
+| **4. Colleges switched at different times** | Horizontal bars, in time order | Bars are ordered by when colleges stopped requiring scores, not by size, because the message is a sequence rather than a ranking. A bracket groups the two "dropped" bars to show the 902-college group used later. |
+| **5. Scores rose while fewer colleges reported** | Two lines with the gap shaded | A line graph communicates trends across the three observed years. Comparing all reporting colleges with the fixed set of 730 illustrates how changes in the reporting sample may influence the overall median. The y-axis is deliberately chosen to avoid exaggerating relatively small changes in SAT scores. |
+| **6. Colleges that missed later reporting years had lower scores** | Jittered dots with box plots | Shows differences in the location, spread and overlap of the two distributions rather than relying on medians alone. Colleges that missed a later reporting year are highlighted in teal. |
+| **7. Both ends of the score range shifted** | Connected dot plot | Positions on a common scale with a zero line make "rose" versus "fell" immediate. Low and high ends use different colours, joined by a segment per group. |
+| **8. Scores rose where tests went optional** | Lines with 95% confidence bands | Follows the same colleges over time, with uncertainty drawn as bands rather than error bars. Groups are labelled at the line ends. |
+| **9. Admission rates generally rose at test-optional colleges** | Faceted scatterplots | Plotting changes rather than raw admission rates makes the direction and magnitude of institutional changes easier to identify. Panels share consistent axis scales, allowing their zero lines and medians to be compared directly. |
+| **10. Pell shares changed by similar amounts** | Beeswarm rows with median and middle half | Individual dots preserve the observed distribution, particularly for the smaller group of colleges that retained testing requirements. The median and interquartile range provide additional summaries for comparison. |
+
+: {tbl-colwidths="[24,22,54]"}
+
+## Principles and the research behind them
+
+**Use position before length, angle or area.** Cleveland and McGill (1984) ranked the elementary judgements people make when reading charts and found that comparing positions along a common scale is the most accurate. Heer and Bostock (2010) replicated that ranking with crowdsourced participants. Most charts here therefore encode the key comparison as position on a shared axis: dot plots in Charts 7 and 10, lines in Charts 5 and 8, and the baseline segment in Chart 3.
+
+**Don't use bars for averages.** Newman and Scholl (2012) showed that people judge values inside a bar as more likely than values just outside it, even when the bar shows a mean. Correll and Gleicher (2014) found that error bars on bar charts invite the same misreading. Medians and means in this project are drawn as points, lines or marked positions, never as bar heights, and Chart 8 shows uncertainty as shaded bands.
+
+**Lines for trends, bars for discrete comparisons.** Zacks and Tversky (1999) found that readers describe line graphs as trends and bar graphs as comparisons between separate items. Line charts are used only where the message is change over time (Charts 5 and 8). Bars are used for counts and shares of distinct groups (Charts 3 and 4).
+
+**Show the distribution, not just the summary.** People extract averages, ranges and outliers from collections of marks quickly (Szafir et al., 2016), so showing every college lets readers check a summary against the data behind it. Charts 2, 6 and 10 plot one mark per college.
+
+**Choose the axis range deliberately.** A range set just around the data can exaggerate small effects, while an excessively broad range can obscure meaningful differences (Pandey et al., 2015; Witt, 2019). Witt's research suggests that axis ranges of approximately 1.5 standard deviations can improve effect-size perception in contexts involving standardized effects. Chart 5 adapts this principle to the distribution of published SAT averages. Charts 7, 9 and 10 plot changes against an explicit zero line instead of raw levels.
+
+**Arrangement shapes the message.** Fygenson et al. (2024) found that ordering bars invites ranking messages, while spacing and colour invite grouping messages. Chart 4 orders bars by time to avoid an unintended ranking and uses a bracket for grouping. All group charts keep the same top-to-bottom order.
+
+**Align what should be compared.** Matlen et al. (2020) showed that visual comparison is faster and more accurate when the matching parts of two displays are directly aligned. The panels in Chart 9 share a y-axis side by side, and the rows in Charts 7 and 10 share an x-axis, so equivalent values line up.
+
+**Colour: light-to-dark for ordered data, no rainbows.** Liu and Heer (2018) found that rainbow colourmaps performed poorly for reading quantitative values. Schloss et al. (2019) found that on light backgrounds people expect darker colours to mean more. Chart 1's map and the group ramp both run light to dark in a single hue. Liu and Heer also found that multi-hue ramps support finer value judgements than single-hue ones; the single hue was kept for consistency with the site, and direct value labels make up for the lost precision.
+
+**Tell readers what to see.** Readers who already know a pattern overestimate how obvious it is to others (Xiong et al., 2020), and charts are explored over time rather than taken in at a glance, so viewers can miss even a conspicuous pattern they aren't looking for (Boger et al., 2021). Titles and text also largely determine what people recall about a chart (Borkin et al., 2016). Each title therefore states the finding, and highlight colour directs attention to the marks that support it.
+
+**Lower the barriers to reading.** Nobre et al. (2024) found that people misread charts by confusing labels with data values and by misreading visual channels. Direct labels, plain-language axis titles and full alt text reduce the number of places where a reader can go wrong.
+
+**Investigate the data behind apparent patterns.** McNutt et al. (2020) describe visualization mirages as apparently meaningful patterns that become questionable when the underlying data or analytical process is examined more closely. Charts 5 and 6 investigate this possibility by comparing changing and fixed reporting samples and examining the baseline scores of colleges that missed later reporting years. The comparison illustrates why changes in an aggregate statistic should not automatically be interpreted as changes in the underlying population.
+
+## References
+
+::: {.ref-list}
+
+Boger, T., Most, S. B., & Franconeri, S. L. (2021). Jurassic Mark: Inattentional blindness for a datasaurus reveals that visualizations are explored, not seen. In *2021 IEEE Visualization Conference (VIS)*. IEEE.
+
+Borkin, M. A., Bylinskii, Z., Kim, N. W., Bainbridge, C. M., Yeh, C. S., Borkin, D., Pfister, H., & Oliva, A. (2016). Beyond memorability: Visualization recognition and recall. *IEEE Transactions on Visualization and Computer Graphics, 22*(1), 519–528.
+
+Cleveland, W. S., & McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. *Journal of the American Statistical Association, 79*(387), 531–554.
+
+Correll, M., & Gleicher, M. (2014). Error bars considered harmful: Exploring alternate encodings for mean and error. *IEEE Transactions on Visualization and Computer Graphics, 20*(12), 2142–2151.
+
+Fygenson, R., Franconeri, S., & Bertini, E. (2024). The arrangement of marks impacts afforded messages: Ordering, partitioning, spacing, and coloring in bar charts. *IEEE Transactions on Visualization and Computer Graphics, 30*(1). https://doi.org/10.1109/TVCG.2023.3326590
+
+Heer, J., & Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design. In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems* (pp. 203–212). ACM.
+
+Liu, Y., & Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps. In *Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems*. ACM.
+
+Matlen, B. J., Gentner, D., & Franconeri, S. L. (2020). Spatial alignment facilitates visual comparison. *Journal of Experimental Psychology: Human Perception and Performance, 46*(5), 443–457. https://doi.org/10.1037/xhp0000726
+
+McNutt, A., Kindlmann, G., & Correll, M. (2020). Surfacing visualization mirages. In *Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems*. ACM. [Paper](https://arxiv.org/abs/2001.02316).
+
+Newman, G. E., & Scholl, B. J. (2012). Bar graphs depicting averages are perceptually misinterpreted: The within-the-bar bias. *Psychonomic Bulletin & Review, 19*(4), 601–607.
+
+Nobre, C., Zhu, K., Mörth, E., Pfister, H., & Beyer, J. (2024). Reading between the pixels: Investigating the barriers to visualization literacy. In *Proceedings of the CHI Conference on Human Factors in Computing Systems*. ACM. https://doi.org/10.1145/3613904.3642760
+
+Pandey, A. V., Rall, K., Satterthwaite, M. L., Nov, O., & Bertini, E. (2015). How deceptive are deceptive visualizations? An empirical analysis of common distortion techniques. In *Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems* (pp. 1469–1478). ACM.
+
+Schloss, K. B., Gramazio, C. C., Silverman, A. T., Parker, M. L., & Wang, A. S. (2019). Mapping color to meaning in colormap data visualizations. *IEEE Transactions on Visualization and Computer Graphics, 25*(1), 810–819.
+
+Szafir, D. A., Haroz, S., Gleicher, M., & Franconeri, S. (2016). Four types of ensemble coding in data visualizations. *Journal of Vision, 16*(5), 11.
+
+Witt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis. *Meta-Psychology, 3*. https://doi.org/10.15626/MP.2018.895
+
+Xiong, C., van Weelden, L., & Franconeri, S. (2020). The curse of knowledge in visual data communication. *IEEE Transactions on Visualization and Computer Graphics, 26*(12), 3051–3062.
+
+Zacks, J., & Tversky, B. (1999). Bars and lines: A study of graphic communication. *Memory & Cognition, 27*(6), 1073–1079.
+
+:::
+
+### Data and tools
+
+**Primary data source:** U.S. Department of Education, [College Scorecard](https://collegescorecard.ed.gov/).
+
+**Data documentation:** [College Scorecard data and documentation](https://collegescorecard.ed.gov/data/).
+
+**Admissions reporting methodology:** National Center for Education Statistics, [Integrated Postsecondary Education Data System (IPEDS)](https://nces.ed.gov/ipeds/).
+
+**Data acquisition:** College Scorecard data were accessed through the `rscorecard` R package.
+
+**Analysis and visualization:** Data were cleaned and analysed in R. Charts were built using `ggplot2` and `ggbeeswarm`, with a custom theme to maintain visual consistency across the project.
+
+**Website:** The website was built using [Quarto](https://quarto.org/) and published through GitHub Pages.
+
+[← The data story](page01.qmd) · [Introduction](index.qmd)

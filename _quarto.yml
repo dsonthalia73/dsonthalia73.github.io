@@ -33,13 +33,19 @@ website:
       - href: files/resume.pdf
         text: Resume
 
-      # project: one menu, two pages
+      # now page
+      - href: now.qmd
+        text: Now
+
+      # project: one menu, three pages
       - text: Project
         menu:
           - href: pages/project/index.qmd
             text: Introduction
           - href: pages/project/page01.qmd
             text: The data story
+          - href: pages/project/design.qmd
+            text: Design & references
 
 
     right: # right side of navbar 

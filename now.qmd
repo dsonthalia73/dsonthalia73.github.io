@@ -1,20 +1,76 @@
 ---
-title: "This is my now.qmd page title"
+title: "Now"
+subtitle: "What I'm focused on this season. Updated December 2026."
+page-layout: article
+toc: false
 ---
 
-This is a Quarto website.
+::: {.page-note}
+This is a [now page](https://nownownow.com/about): a snapshot of what has my attention at the moment, rather than a full record. For that, see the [home page](index.qmd) or my [resume](files/resume.pdf).
+:::
 
-## This is a header
+## Working on
 
-With content ... 
+::: {.now-list}
 
-### And a sub-header 
+::: {.now-row}
+[Senior thesis]{.now-label}
 
-And more content ... 
+I'm writing my economics thesis this fall on how the financial expertise of a firm's board of directors shapes its dividend payout policy. I started with Indian firm data, couldn't find sources reliable enough to build on, and moved to a question I can test properly. My analysis now focuses on U.S. publicly listed firms in the S&P 1500 Index.
+:::
 
+::: {.now-row}
+[PSYC167 data story]{.now-label}
 
-[My Now page](now.qmd)
+I'm finishing a ten-chart project on what happened to published SAT averages after U.S. colleges went test-optional, using College Scorecard data for 1,273 colleges. The short version: reported scores rose, but changes in which colleges reported scores, and potentially which students submitted them, help explain that increase. [Read the project →](pages/project/index.qmd)
+:::
 
-[My Project page](pages/project/index.qmd)
+::: {.now-row}
+[Girls Into VC]{.now-label}
 
-[Go back home](index.qmd)
+As Internal Operations Chair, I handle the club's chartering, budgets, and the logistics behind speaker events and programs. I also help plan events and host fellowship meetings.
+:::
+
+::: {.now-row}
+[Mentoring]{.now-label}
+
+I'm a Fellowship Mentor at the Kravis Leadership Institute and the Lead Career Service Mentor at the Soll Center for Student Opportunity.
+:::
+
+:::
+
+## Coming up
+
+::: {.now-list}
+
+::: {.now-row}
+[Spring 2027]{.now-label}
+
+My last semester at Claremont McKenna, with graduation in May 2027.
+:::
+
+::: {.now-row}
+[Corporate Finance (ECON 134) Teaching Assistant]{.now-label}
+
+I'll be serving as the teaching assistant for Corporate Finance under Professor Murat Binay.
+:::
+
+:::
+
+## Off the clock
+
+::: {.now-list}
+
+::: {.now-row}
+[Cooking & Baking]{.now-label}
+
+I started cooking during my semester in Milan and haven't stopped. I also love to bake and enjoy the process of following recipes. I make really good chocolate chip cookies.
+:::
+
+::: {.now-row}
+[Kathak and Piano]{.now-label}
+
+Still dancing and still playing, whenever the thesis allows.
+:::
+
+:::
