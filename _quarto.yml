@@ -29,26 +29,17 @@ website:
       - href: index.qmd               # index/home page
         text: "Dhriti Sonthalia"       # home page title (instead of title:)
       
-      - href: now.qmd               # my now page
-        text: Now                   # now page title
-      
-      # optional about me; comment out it not desired
-      - href: about.qmd             # about page
-        text: About                 # about page title
+      # resume (pdf)
+      - href: files/resume.pdf
+        text: Resume
 
-      # optional resume; comment out it not desired
-      - href: files/resume.pdf      # pdf file
-        text: Resume                 # resume page title
-        
-      # pages without a dropdown
-      - text: "Project Title"            # page text
-        href: pages/project/index.qmd    # projects listing page
-        
-      # pages with a dropdown
-      - text: "Project Title w/DD"       # page text
-        menu: 
-          - pages/project/page01.qmd     # the first page
-      # - pages/othername.qmd    # the second page
+      # project: one menu, two pages
+      - text: Project
+        menu:
+          - href: pages/project/index.qmd
+            text: Introduction
+          - href: pages/project/page01.qmd
+            text: The data story
 
 
     right: # right side of navbar 
