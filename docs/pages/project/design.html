@@ -153,7 +153,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#the-visual-system" id="toc-the-visual-system" class="nav-link active" data-scroll-target="#the-visual-system">The visual system</a>
   <ul class="collapse">
   <li><a href="#colour-tokens" id="toc-colour-tokens" class="nav-link" data-scroll-target="#colour-tokens">Colour tokens</a></li>
-  <li><a href="#one-hue-ordered-by-lightness" id="toc-one-hue-ordered-by-lightness" class="nav-link" data-scroll-target="#one-hue-ordered-by-lightness">One hue, ordered by lightness</a></li>
+  <li><a href="#an-ordered-lightness-palette" id="toc-an-ordered-lightness-palette" class="nav-link" data-scroll-target="#an-ordered-lightness-palette">An ordered lightness palette</a></li>
   <li><a href="#type-and-text" id="toc-type-and-text" class="nav-link" data-scroll-target="#type-and-text">Type and text</a></li>
   </ul></li>
   <li><a href="#chart-by-chart" id="toc-chart-by-chart" class="nav-link" data-scroll-target="#chart-by-chart">Chart by chart</a></li>
@@ -188,12 +188,12 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Every chart in <a href="../../pages/project/page01.html">the data story</a> went through the same question: what is the one thing a reader should take away, and which encoding makes that easiest to see without overstating it? This page records the answers. It covers the visual system shared by all ten charts, the reasoning behind each chart’s form, and the perception research from PSYC167 that shaped those decisions.</p>
+<p>Every chart in <a href="../../pages/project/page01.html">the data story</a> went through the same question: what is the one thing a reader should take away, and which encoding makes that easiest to see without overstating it? This page records the answers. It covers the visual system used, the reasoning behind each chart’s form, and the psychological research from PSYC167 that shaped those decisions.</p>
 <section id="the-visual-system" class="level2">
 <h2 class="anchored" data-anchor-id="the-visual-system">The visual system</h2>
 <section id="colour-tokens" class="level3">
 <h3 class="anchored" data-anchor-id="colour-tokens">Colour tokens</h3>
-<p>The charts use the same palette as the rest of this site, defined once in <code>styles/custom.scss</code> and mirrored in the R theme <code>theme_dhriti()</code> so that a chart and the page around it never disagree.</p>
+<p>The charts use the same palette as the rest of this site, defined once in <code>styles/custom.scss</code> and mirrored in the R theme <code>theme_dhriti()</code> so that a chart and the page around are in alignment.</p>
 <div class="swatches">
 <div class="swatch">
 <p><span class="chip" style="background:#18203a"></span> <strong>Ink</strong> <code>#18203a</code><br>Titles, the “required” group, emphasis</p>
@@ -215,24 +215,23 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="one-hue-ordered-by-lightness" class="level3">
-<h3 class="anchored" data-anchor-id="one-hue-ordered-by-lightness">One hue, ordered by lightness</h3>
-<p>Four of the five groups of colleges have a natural ordering, from colleges that already did not require scores in 2018-19 to colleges that required scores in all three observed years. These groups use a predominantly teal palette ordered by lightness, with the darkest shade representing colleges that retained testing requirements across all three observations. The reinstated group is treated separately because its policy trajectory does not fit this ordering.</p>
+<section id="an-ordered-lightness-palette" class="level3">
+<h3 class="anchored" data-anchor-id="an-ordered-lightness-palette">An ordered lightness palette</h3>
+<p>Four of the five groups of colleges have a natural ordering. These groups use a predominantly teal palette ordered by lightness, with the darkest shade representing colleges that retained testing requirements across all three observations. The reinstated group is treated separately because its policy trajectory does not fit this ordering.</p>
 <div class="ramp">
 <p><span class="ramp-step" style="background:#99C4BF;color:#18203a">Not required in 2018-19</span> <span class="ramp-step" style="background:#559790;color:#ffffff">Dropped by 2021-22</span> <span class="ramp-step" style="background:#0b6b63;color:#ffffff">Dropped 2021-22 to 2024-25</span> <span class="ramp-step" style="background:#18203a;color:#ffffff">Required all three years</span></p>
 </div>
-<p>Adjacent colours differ substantially in perceptual lightness. This reduces reliance on hue discrimination and helps preserve the ordering for readers with colour-vision deficiencies or those viewing the charts in greyscale. Direct labels provide an additional visual cue. The 10 colleges that reinstated a requirement are drawn in light grey because they appear only as context. When Charts 7, 9 and 10 merge the two “dropped” groups, the merged group takes the middle teal, since 807 of its 902 colleges come from the “Dropped by 2021-22” group.</p>
-<p>Keeping the same order and colours across Charts 4, 7, 8, 9 and 10 means a reader learns the mapping once, rather than decoding a new legend on every chart.</p>
+<p>Adjacent colours differ substantially in perceptual lightness. This reduces reliance on hue discrimination and helps preserve the ordering for readers with colour-vision deficiencies or those viewing the charts in greyscale. Direct labels provide an additional visual cue.</p>
+<p>Keeping the same order and colours across most charts helps the reader learn the mapping once, rather than decoding a new legend on every chart.</p>
 </section>
 <section id="type-and-text" class="level3">
 <h3 class="anchored" data-anchor-id="type-and-text">Type and text</h3>
 <p>Headings use Bricolage Grotesque and body text uses Source Serif 4, on the site and in the charts. Every chart follows the same text conventions:</p>
 <ul>
-<li><strong>The title states the finding</strong> in one line (“Only 52 colleges required scores in all three years”), not the variables plotted.</li>
-<li><strong>The subtitle carries the key numbers</strong> or the measure, also in one line.</li>
-<li><strong>Labels sit on the data</strong> wherever possible, so readers don’t have to match colours against a separate legend.</li>
-<li><strong>Captions and annotations appear only when needed</strong> to prevent a likely misreading, such as noting that values beyond a limit are drawn at the edge.</li>
-<li><strong>Every figure has alt text</strong> that describes the chart’s form and states its numbers, so the argument survives without the image.</li>
+<li>The title states the finding and not the variables plotted.</li>
+<li>The subtitle carries the key numbers or the measure.</li>
+<li>Labels sit on the data wherever possible so readers don’t have to match colours against a separate legend.</li>
+<li>Captions and annotations appear only when needed to prevent a likely misreading, such as noting that values beyond a limit are drawn at the edge.</li>
 </ul>
 </section>
 </section>
@@ -255,7 +254,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><strong>1. Testing was the norm</strong></td>
 <td>Tile map, one equal square per state</td>
-<td>A geographic map would let large western states dominate and shrink New England, which is the region the chart is about. Equal tiles give every state the same visual weight. Darker means a higher share requiring scores, matching readers’ default expectation for light backgrounds. Each tile is labelled with its value, which offsets the single-hue ramp’s weakness for reading exact values.</td>
+<td>A geographic map would let large western states dominate and shrink New England, which is the region the chart is about. Equal tiles give every state the same visual weight. Darker means a higher share requiring scores, matching readers’ default expectation for light backgrounds and aligns with darker-is-more bias. Each tile is labelled with its value, which offsets the single-hue ramp’s weakness for reading exact values.</td>
 </tr>
 <tr class="even">
 <td><strong>2. What reported scores looked like then</strong></td>
@@ -269,7 +268,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><strong>4. Colleges switched at different times</strong></td>
-<td>Horizontal bars, in time order</td>
+<td>Horizontal bars, ordered by policy trajectory</td>
 <td>Bars are ordered by when colleges stopped requiring scores, not by size, because the message is a sequence rather than a ranking. A bracket groups the two “dropped” bars to show the 902-college group used later.</td>
 </tr>
 <tr class="odd">
@@ -308,42 +307,41 @@ ul.task-list li input[type="checkbox"] {
 <section id="principles-and-the-research-behind-them" class="level2">
 <h2 class="anchored" data-anchor-id="principles-and-the-research-behind-them">Principles and the research behind them</h2>
 <p><strong>Use position before length, angle or area.</strong> Cleveland and McGill (1984) ranked the elementary judgements people make when reading charts and found that comparing positions along a common scale is the most accurate. Heer and Bostock (2010) replicated that ranking with crowdsourced participants. Most charts here therefore encode the key comparison as position on a shared axis: dot plots in Charts 7 and 10, lines in Charts 5 and 8, and the baseline segment in Chart 3.</p>
-<p><strong>Don’t use bars for averages.</strong> Newman and Scholl (2012) showed that people judge values inside a bar as more likely than values just outside it, even when the bar shows a mean. Correll and Gleicher (2014) found that error bars on bar charts invite the same misreading. Medians and means in this project are drawn as points, lines or marked positions, never as bar heights, and Chart 8 shows uncertainty as shaded bands.</p>
+<p><strong>Don’t use bars for averages.</strong> Newman and Scholl (2012) showed that people judge values inside a bar as more likely than values just outside it, even when the bar shows a mean. Correll and Gleicher (2014) found that error bars on bar charts invite the same misreading. Medians and means in this project are drawn as points, lines or marked positions, never as bar heights, and Chart 8 shows uncertainty (confident interval) as shaded bands.</p>
 <p><strong>Lines for trends, bars for discrete comparisons.</strong> Zacks and Tversky (1999) found that readers describe line graphs as trends and bar graphs as comparisons between separate items. Line charts are used only where the message is change over time (Charts 5 and 8). Bars are used for counts and shares of distinct groups (Charts 3 and 4).</p>
-<p><strong>Show the distribution, not just the summary.</strong> People extract averages, ranges and outliers from collections of marks quickly (Szafir et al., 2016), so showing every college lets readers check a summary against the data behind it. Charts 2, 6 and 10 plot one mark per college.</p>
+<p><strong>Show the distribution, not just the summary.</strong> People can rapidly extract summary properties from collections of visual marks (Szafir et al., 2016), so showing every college lets readers check a summary against the data behind it. Charts 2, 6 and 10 plot one mark per college.</p>
 <p><strong>Choose the axis range deliberately.</strong> A range set just around the data can exaggerate small effects, while an excessively broad range can obscure meaningful differences (Pandey et al., 2015; Witt, 2019). Witt’s research suggests that axis ranges of approximately 1.5 standard deviations can improve effect-size perception in contexts involving standardized effects. Chart 5 adapts this principle to the distribution of published SAT averages. Charts 7, 9 and 10 plot changes against an explicit zero line instead of raw levels.</p>
-<p><strong>Arrangement shapes the message.</strong> Fygenson et al.&nbsp;(2024) found that ordering bars invites ranking messages, while spacing and colour invite grouping messages. Chart 4 orders bars by time to avoid an unintended ranking and uses a bracket for grouping. All group charts keep the same top-to-bottom order.</p>
+<p><strong>Arrangement shapes the message.</strong> Fygenson et al.&nbsp;(2024) found that ordering bars invites ranking messages, while spacing and colour invite grouping messages. Chart 4 orders bars by testing-policy trajectory rather than frequency and uses a bracket to group colleges that dropped their requirements. All group charts keep the same top-to-bottom order.</p>
 <p><strong>Align what should be compared.</strong> Matlen et al.&nbsp;(2020) showed that visual comparison is faster and more accurate when the matching parts of two displays are directly aligned. The panels in Chart 9 share a y-axis side by side, and the rows in Charts 7 and 10 share an x-axis, so equivalent values line up.</p>
-<p><strong>Colour: light-to-dark for ordered data, no rainbows.</strong> Liu and Heer (2018) found that rainbow colourmaps performed poorly for reading quantitative values. Schloss et al.&nbsp;(2019) found that on light backgrounds people expect darker colours to mean more. Chart 1’s map and the group ramp both run light to dark in a single hue. Liu and Heer also found that multi-hue ramps support finer value judgements than single-hue ones; the single hue was kept for consistency with the site, and direct value labels make up for the lost precision.</p>
-<p><strong>Tell readers what to see.</strong> Readers who already know a pattern overestimate how obvious it is to others (Xiong et al., 2020), and charts are explored over time rather than taken in at a glance, so viewers can miss even a conspicuous pattern they aren’t looking for (Boger et al., 2021). Titles and text also largely determine what people recall about a chart (Borkin et al., 2016). Each title therefore states the finding, and highlight colour directs attention to the marks that support it.</p>
+<p><strong>Colour: light-to-dark for ordered data, no rainbows.</strong> Liu and Heer (2018) found that rainbow colourmaps performed poorly for reading quantitative values. Schloss et al.&nbsp;(2019) found that on light backgrounds people tend to expect darker colours to mean more. Chart 1’s map uses a sequential teal palette, while the policy groups use a predominantly teal palette ordered by lightness. Direct labels supplement colour encoding where precise values or group identities matter.</p>
+<p><strong>Tell readers what to see.</strong> Readers who already know a pattern overestimate how obvious it is to others (Xiong et al., 2020), and charts are explored over time rather than taken in at a glance, so viewers can miss even a conspicuous pattern they aren’t looking for (Boger et al., 2021). Titles and accompanying text also influence what people recall about a chart (Borkin et al., 2016). Each title therefore states the finding, and highlight colour directs attention to the marks that support it.</p>
 <p><strong>Lower the barriers to reading.</strong> Nobre et al.&nbsp;(2024) found that people misread charts by confusing labels with data values and by misreading visual channels. Direct labels, plain-language axis titles and full alt text reduce the number of places where a reader can go wrong.</p>
 <p><strong>Investigate the data behind apparent patterns.</strong> McNutt et al.&nbsp;(2020) describe visualization mirages as apparently meaningful patterns that become questionable when the underlying data or analytical process is examined more closely. Charts 5 and 6 investigate this possibility by comparing changing and fixed reporting samples and examining the baseline scores of colleges that missed later reporting years. The comparison illustrates why changes in an aggregate statistic should not automatically be interpreted as changes in the underlying population.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div class="ref-list">
-<p>Boger, T., Most, S. B., &amp; Franconeri, S. L. (2021). Jurassic Mark: Inattentional blindness for a datasaurus reveals that visualizations are explored, not seen. In <em>2021 IEEE Visualization Conference (VIS)</em>. IEEE.</p>
+<p>Boger, T., Most, S. B., &amp; Franconeri, S. L. (2021). Jurassic Mark: Inattentional blindness for a datasaurus reveals that visualizations are explored, not seen. In <em>2021 IEEE Visualization Conference (VIS)</em>. IEEE. <a href="https://arxiv.org/abs/2108.05182">Preprint</a>.</p>
 <p>Borkin, M. A., Bylinskii, Z., Kim, N. W., Bainbridge, C. M., Yeh, C. S., Borkin, D., Pfister, H., &amp; Oliva, A. (2016). Beyond memorability: Visualization recognition and recall. <em>IEEE Transactions on Visualization and Computer Graphics, 22</em>(1), 519–528.</p>
 <p>Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. <em>Journal of the American Statistical Association, 79</em>(387), 531–554.</p>
-<p>Correll, M., &amp; Gleicher, M. (2014). Error bars considered harmful: Exploring alternate encodings for mean and error. <em>IEEE Transactions on Visualization and Computer Graphics, 20</em>(12), 2142–2151.</p>
+<p>Correll, M., &amp; Gleicher, M. (2014). Error bars considered harmful: Exploring alternate encodings for mean and error. <em>IEEE Transactions on Visualization and Computer Graphics, 20</em>(12), 2142–2151. <a href="https://doi.org/10.1109/TVCG.2014.2346298">DOI</a>.</p>
 <p>Fygenson, R., Franconeri, S., &amp; Bertini, E. (2024). The arrangement of marks impacts afforded messages: Ordering, partitioning, spacing, and coloring in bar charts. <em>IEEE Transactions on Visualization and Computer Graphics, 30</em>(1). https://doi.org/10.1109/TVCG.2023.3326590</p>
 <p>Heer, J., &amp; Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design. In <em>Proceedings of the SIGCHI Conference on Human Factors in Computing Systems</em> (pp.&nbsp;203–212). ACM.</p>
 <p>Liu, Y., &amp; Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps. In <em>Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems</em>. ACM.</p>
 <p>Matlen, B. J., Gentner, D., &amp; Franconeri, S. L. (2020). Spatial alignment facilitates visual comparison. <em>Journal of Experimental Psychology: Human Perception and Performance, 46</em>(5), 443–457. https://doi.org/10.1037/xhp0000726</p>
 <p>McNutt, A., Kindlmann, G., &amp; Correll, M. (2020). Surfacing visualization mirages. In <em>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems</em>. ACM. <a href="https://arxiv.org/abs/2001.02316">Paper</a>.</p>
-<p>Newman, G. E., &amp; Scholl, B. J. (2012). Bar graphs depicting averages are perceptually misinterpreted: The within-the-bar bias. <em>Psychonomic Bulletin &amp; Review, 19</em>(4), 601–607.</p>
+<p>Newman, G. E., &amp; Scholl, B. J. (2012). Bar graphs depicting averages are perceptually misinterpreted: The within-the-bar bias. <em>Psychonomic Bulletin &amp; Review, 19</em>(4), 601–607. <a href="https://doi.org/10.3758/s13423-012-0247-5">DOI</a>.</p>
 <p>Nobre, C., Zhu, K., Mörth, E., Pfister, H., &amp; Beyer, J. (2024). Reading between the pixels: Investigating the barriers to visualization literacy. In <em>Proceedings of the CHI Conference on Human Factors in Computing Systems</em>. ACM. https://doi.org/10.1145/3613904.3642760</p>
 <p>Pandey, A. V., Rall, K., Satterthwaite, M. L., Nov, O., &amp; Bertini, E. (2015). How deceptive are deceptive visualizations? An empirical analysis of common distortion techniques. In <em>Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems</em> (pp.&nbsp;1469–1478). ACM.</p>
-<p>Schloss, K. B., Gramazio, C. C., Silverman, A. T., Parker, M. L., &amp; Wang, A. S. (2019). Mapping color to meaning in colormap data visualizations. <em>IEEE Transactions on Visualization and Computer Graphics, 25</em>(1), 810–819.</p>
-<p>Szafir, D. A., Haroz, S., Gleicher, M., &amp; Franconeri, S. (2016). Four types of ensemble coding in data visualizations. <em>Journal of Vision, 16</em>(5), 11.</p>
-<p>Witt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis. <em>Meta-Psychology, 3</em>. https://doi.org/10.15626/MP.2018.895</p>
-<p>Xiong, C., van Weelden, L., &amp; Franconeri, S. (2020). The curse of knowledge in visual data communication. <em>IEEE Transactions on Visualization and Computer Graphics, 26</em>(12), 3051–3062.</p>
+<p>Schloss, K. B., Gramazio, C. C., Silverman, A. T., Parker, M. L., &amp; Wang, A. S. (2019). Mapping color to meaning in colormap data visualizations. <em>IEEE Transactions on Visualization and Computer Graphics, 25</em>(1), 810–819. <a href="https://doi.org/10.1109/TVCG.2018.2865147">DOI</a>.</p>
+<p>Szafir, D. A., Haroz, S., Gleicher, M., &amp; Franconeri, S. (2016). Four types of ensemble coding in data visualizations. <em>Journal of Vision, 16</em>(5), 11. <a href="https://doi.org/10.1167/16.5.11">DOI</a>.</p>
+<p>Witt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis. <em>Meta-Psychology, 3</em>. https://doi.org/10.15626/10.5626/MP.2018.895</p>
+<p>Xiong, C., van Weelden, L., &amp; Franconeri, S. (2020). The curse of knowledge in visual data communication. <em>IEEE Transactions on Visualization and Computer Graphics, 26</em>(12), 3051–3062. <a href="https://doi.org/10.1109/TVCG.2019.2917689">DOI</a>.</p>
 <p>Zacks, J., &amp; Tversky, B. (1999). Bars and lines: A study of graphic communication. <em>Memory &amp; Cognition, 27</em>(6), 1073–1079.</p>
 </div>
 <section id="data-and-tools" class="level3">
 <h3 class="anchored" data-anchor-id="data-and-tools">Data and tools</h3>
 <p><strong>Primary data source:</strong> U.S. Department of Education, <a href="https://collegescorecard.ed.gov/">College Scorecard</a>.</p>
-<p><strong>Data documentation:</strong> <a href="https://collegescorecard.ed.gov/data/">College Scorecard data and documentation</a>.</p>
 <p><strong>Admissions reporting methodology:</strong> National Center for Education Statistics, <a href="https://nces.ed.gov/ipeds/">Integrated Postsecondary Education Data System (IPEDS)</a>.</p>
 <p><strong>Data acquisition:</strong> College Scorecard data were accessed through the <code>rscorecard</code> R package.</p>
 <p><strong>Analysis and visualization:</strong> Data were cleaned and analysed in R. Charts were built using <code>ggplot2</code> and <code>ggbeeswarm</code>, with a custom theme to maintain visual consistency across the project.</p>

@@ -3,27 +3,27 @@ title: "The Changing Landscape of Standardized Testing in College Admissions"
 subtitle: "Research motivation, data sources and analytical approach"
 ---
 
-Before the COVID-19 pandemic, submitting an SAT or ACT score was a standard part of applying to a four-year college in the United States. In 2018–19, three out of four colleges in this project required one. By 2021–22, testing requirements had become rare, and by 2024–25, only about one college in twenty still required a score.
+Before the COVID-19 pandemic, submitting an SAT or ACT score was a standard part of applying to a four-year college in the United States. In 2018–19, three out of four colleges in this dataset required one. By 2021–22, testing requirements had become rare, and by 2024–25, only about one college in twenty still required a score.
 
-This matters because published SAT averages are often used by families, guidebooks and rankings to assess colleges and their students. When submitting a score becomes optional, students with stronger scores may be more inclined to report them. A college's published average can therefore rise even without a corresponding improvement in students' academic performance.
+This matters because published SAT averages are often used by students, families, guidebooks, and rankings to assess colleges and their students. When submitting a score becomes optional, students with stronger scores may be more inclined to report them. A college's published average can therefore rise even without a corresponding improvement in students' academic performance.
 
-This project tracks that shift across 1,273 colleges. It examines how common testing was before the pandemic, how quickly requirements disappeared, what happened to published SAT averages afterward, and whether changes in admission rates or socioeconomic composition offer alternative explanations.
+This project tracks that shift across 1,273 colleges. It examines how common testing was before the pandemic, how quickly requirements changed, what happened to published SAT averages afterward, and whether changes in admission rates or socioeconomic composition offer alternative explanations.
 
 ## The question
 
-When colleges stopped requiring SAT or ACT scores, did the average SAT they published go up? And does the pattern look like stronger entering classes, or like a smaller and more selective group of students choosing to report their scores?
+When colleges stopped requiring SAT or ACT scores, did the average score they published go up? And does the pattern look like stronger entering classes, or like a smaller and more selective group of students choosing to report their scores?
 
-To investigate this, I compare colleges that stopped requiring scores with those that retained their requirements. If selective score submission contributed to rising published averages, we might expect larger increases at colleges where testing became optional.
+To investigate this, I compare colleges that stopped requiring scores with those that retained their requirements through the three time periods. If selective score submission contributed to rising published averages, we might expect larger increases at colleges where testing became optional.
 
 These comparisons cannot establish a causal effect, but they can help assess whether the observed patterns are consistent with changes in score submission and reporting.
 
 ## The data
 
-The data come from the U.S. Department of Education's [College Scorecard](https://collegescorecard.ed.gov/), pulled with the `rscorecard` R package. I use three academic years: 2018-19, before the pandemic; 2021-22, the first full admissions cycle after it began; and 2024-25, the most recent year available.
+The data come from the U.S. Department of Education's [College Scorecard](https://collegescorecard.ed.gov/), pulled with the `rscorecard` R package. I use three academic years: 2018-19, before the pandemic; 2021-22, the first full admissions cycle after it began; and 2024-25, the latest year examined in this project.
 
-The analysis sample is 1,273 public and private nonprofit colleges that grant bachelor's degrees. To be included, a college had to enroll at least 200 undergraduates in every year, could not be a special-focus institution (such as a standalone seminary or art school), and had to report a test policy in all three years. I also dropped the 2 colleges that went the other way and started requiring scores, since they are too few to analyze.
+The analysis sample is 1,273 public and private nonprofit colleges that grant bachelor's degrees. To be included in the analysis, a college had to enroll at least 200 undergraduates in every year, could not be a special-focus institution (such as a standalone seminary or art school), and had to report a test policy in all three years. I also dropped the 2 colleges that went the other way and started requiring scores, since they are too few to analyze.
 
-Each college's test policy comes from the Scorecard variable `ADMCON7`. I group the reported policies into three categories: required, optional (including recommended), and test-blind. The last category refers to scores being neither required nor recommended, rather than necessarily excluded from consideration. From the policies reported in the three observed years, I sort colleges into five groups according to when they stopped requiring scores:
+Each college's test policy comes from the Scorecard variable `ADMCON7` [College Scorecard data documentation](https://collegescorecard.ed.gov/data/data-documentation/). I group the reported policies into three categories: required, optional (including recommended), and test-blind. The last category refers to scores being neither required nor recommended, rather than necessarily excluded from consideration. From the policies reported in the three observed years, I sort colleges into five groups according to when they stopped requiring scores:
 
 | Group | What it means | Colleges |
 |---|---|---:|
@@ -46,7 +46,7 @@ The story has four parts.
 
 1. **Before the pandemic.** How common test requirements were in 2018-19, and what the published averages looked like when most colleges required a score.
 2. **The shift.** How fast requirements disappeared, and which colleges switched when. This is where the five groups above are introduced.
-3. **What it did to scores.** How published averages changed, first across all colleges, then at the same colleges over time, and then by group, comparing colleges where sending a score was optional with colleges that kept requiring one.
+3. **How published scores changed.** How averages changed, first across all colleges, then at the same colleges over time, and then by group, comparing colleges where sending a score was optional with colleges that kept requiring one.
 4. **What else changed.** Whether admission rates or the share of low-income students moved in ways that could explain higher scores without any change in who reported them.
 
 The project ends with what this evidence can and cannot show.
@@ -56,3 +56,10 @@ Each chart has a headline that states its main finding, followed by a short expl
 [Go to the charts →](page01.qmd)
 
 Data: U.S. Department of Education, [College Scorecard](https://collegescorecard.ed.gov/), accessed through the `rscorecard` package.
+
+## Academic Integrity Statement
+This project is the culmination of my work in PSYC167 (Data Visualisation, Fall 2026). I developed the research question, prepared and analysed the data, designed the visualisations and built this website. All external data sources, academic literature and visualisation research used in the project are acknowledged through citations and references.
+
+I used generative AI tools (ChatGPT) as supplementary aids: to help write and debug the R code for the visualisations, to review chart design, and to troubleshoot website deployment. The written analysis, statistical interpretations and selection of references from the course material are my own. I carried out data validation and reproducibility checks to ensure the analysis is accurate and consistent. 
+
+I take full responsibility for the final content, methodological decisions, interpretations and conclusions presented here.

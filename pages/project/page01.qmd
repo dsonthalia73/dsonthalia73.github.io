@@ -112,7 +112,7 @@ add_group <- function(df) {
 
 # Part 1: Before the pandemic
 
-## Chart 1: Testing was the norm
+## Chart 1: How common was testing before the pandemic?
 
 ```{r, plot-ch01-state-map}
 # Tile map: one equal-sized square per state so small states stay readable
@@ -193,16 +193,16 @@ p <- state_req_2018 |>
 ```{r, saveplot-ch01-state-map}
 #| include: false
 
-save_plot_as_png(plot = p, file_name = "01-state-map-2018.png", width = 7, height = 5.8)
+save_plot_as_png(plot = p, file_name = "01-state-map-2018.png", width = 8, height = 6.2)
 ```
 
 ![](/pages/project/figs/01-state-map-2018.png){width=100% fig-alt="Tile map of the United States, one square per state, shaded by the share of colleges requiring SAT or ACT scores in 2018-19. Most states are between 80% and 100%. New England states are much lower: New Hampshire 20%, Vermont 29%, Connecticut 32%, Maine 38%. Alaska, Nevada, Wyoming and Delaware are shown as empty outlined squares because they have fewer than five colleges in the sample."}
 
-In 2018–19, 76% of the colleges in this project required an SAT or ACT score. Public colleges were more likely to require one (88%) than private nonprofit colleges (69%), although testing was the norm across both sectors. Most states in the South and Midwest had testing requirements at over 80% of sampled colleges, while New England stood out as the clear exception, with every state below 50%.
+In 2018–19, 76% of the colleges required an SAT or ACT score. Public colleges were more likely to require one (88%) than private nonprofit colleges (69%). Most states in the South and Midwest had testing requirements at over 80% of sampled colleges, while New England stood out as the clear exception, with every state below 50%.
 
 Outside New England, only Arizona and Washington, D.C. fell below half, though both had fewer than ten colleges in the sample, making their percentages particularly sensitive to individual institutions. Despite these regional differences, testing requirements were widespread before the pandemic, establishing the baseline against which the subsequent shift toward test-optional admissions is measured.
 
-## Chart 2: What reported scores looked like then
+## Chart 2: What scores did colleges publish?
 
 ```{r, plot-ch02-sat-beeswarm}
 sat_2018 <- d |>
@@ -238,11 +238,7 @@ p <- sat_2018 |>
                           round(sat_2018_q[2]))) +
   scale_x_continuous(limits = c(800, 1600), breaks = seq(800, 1600, 100)) +
   scale_y_continuous(limits = c(-0.7, 0.68)) +
-  labs(
-    title = paste0(
-  "Half of colleges reported average SAT scores between ",
-  round(sat_2018_q[1]), " and ", round(sat_2018_q[2])
-),
+  labs(title = "Half of colleges averaged between 1068 and 1212",
     subtitle = paste0(
   "Published scores in 2018-19; each dot represents one of ",
   format(nrow(sat_2018), big.mark = ","), " colleges"
@@ -257,7 +253,7 @@ p <- sat_2018 |>
 ```{r, saveplot-ch02-sat-beeswarm}
 #| include: false
 
-save_plot_as_png(plot = p, file_name = "02-sat-beeswarm-2018.png", height = 4.2)
+save_plot_as_png(plot = p, file_name = "02-sat-beeswarm-2018.png", width = 8, height = 4.4)
 ```
 
 ![](/pages/project/figs/02-sat-beeswarm-2018.png){width=100% fig-alt="Beeswarm plot with one dot for each of 1,081 colleges, placed by the average SAT score it published in 2018-19. Dots range from about 840 to 1570. The middle half of colleges, from 1068 to 1212, is drawn darker, and a gold line marks the typical college at 1132. A thinner tail of colleges stretches above 1300."}
@@ -268,7 +264,7 @@ Of these colleges, 964 required test scores, making 2018–19 a useful baseline 
 
 # Part 2: The shift
 
-## Chart 3: Requirements collapsed
+## Chart 3: How fast did requirements disappear?
 
 ```{r, plot-ch03-policy-mix}
 policy_mix <- d |>
@@ -327,16 +323,16 @@ p <- policy_mix |>
 ```{r, saveplot-ch03-policy-mix}
 #| include: false
 
-save_plot_as_png(plot = p, file_name = "03-policy-mix.png")
+	save_plot_as_png(plot = p, file_name = "03-policy-mix.png", width = 8, height = 4.8)
 ```
 
-![](/pages/project/figs/03-policy-mix.png){width=80% fig-alt="Stacked bar chart of the share of colleges by test policy in 2018-19, 2021-22 and 2024-25, with Required on the bottom. Required falls from 76% to 12% to 5%. Optional grows from 18% to 74% to 71%, and test-blind from 6% to 15% to 24%."}
+![](/pages/project/figs/03-policy-mix.png){width=100% fig-alt="Stacked bar chart of the share of colleges by test policy in 2018-19, 2021-22 and 2024-25, with Required on the bottom. Required falls from 76% to 12% to 5%. Optional grows from 18% to 74% to 71%, and test-blind from 6% to 15% to 24%."}
 
 The shift was fast. The share of colleges requiring a test score fell from 76% in 2018–19 to just 12% in 2021–22, and by 2024–25, only 5% still required one. Optional testing became the norm, accounting for 71% of colleges by 2024–25, while the share classified as test-blind grew from 6% to 24%.
 
 This shift matters for how we interpret published SAT averages. When submitting a score is no longer required, students with stronger scores may be more inclined to submit them, potentially changing the composition of students represented in those averages.
 
-## Chart 4: Colleges switched at different times
+## Chart 4: When did each college switch?	
 
 ```{r, plot-ch04-switch-timing}
 # Bars in time order (top = stopped requiring earliest), so the colour ramp
@@ -385,10 +381,10 @@ p <- timing_n |>
 ```{r, saveplot-ch04-switch-timing}
 #| include: false
 
-save_plot_as_png(plot = p, file_name = "04-switch-timing.png", height = 3.8)
+save_plot_as_png(plot = p, file_name = "04-switch-timing.png", width = 8, height = 3.8)
 ```
 
-![](/pages/project/figs/04-switch-timing.png){width=80% fig-alt="Horizontal bar chart of colleges grouped by their test policy across 2018-19, 2021-22 and 2024-25, in time order. 309 (24%) did not require scores in 2018-19, 807 (63%) dropped the requirement by 2021-22, 95 (7%) dropped it between 2021-22 and 2024-25, 52 (4%) required scores in all three years, and 10 (1%) dropped the requirement and then reinstated it. A bracket groups the two dropped-requirement bars: 902 colleges (71%) in total."}
+![](/pages/project/figs/04-switch-timing.png){width=100% fig-alt="Horizontal bar chart of colleges grouped by their test policy across 2018-19, 2021-22 and 2024-25, in time order. 309 (24%) did not require scores in 2018-19, 807 (63%) dropped the requirement by 2021-22, 95 (7%) dropped it between 2021-22 and 2024-25, 52 (4%) required scores in all three years, and 10 (1%) dropped the requirement and then reinstated it. A bracket groups the two dropped-requirement bars: 902 colleges (71%) in total."}
 
 Not every college made the change at the same time, and this variation in timing gives us a way to compare them. Of the 1,273 colleges, 807 (63%) dropped their testing requirement by 2021–22, another 95 (7%) dropped it by 2024–25, and 309 (24%) already did not require scores in 2018–19. Just 52 colleges required scores in all three observed years, while 10 dropped the requirement and later reinstated it.
 
@@ -400,7 +396,7 @@ If selective score submission contributed to rising published averages, we might
 
 The first question is the simplest: what happened to the scores colleges published? The answer depends on which colleges you count, so the next four charts examine the change from different angles. First, we compare all reporting colleges with a fixed group of institutions, then examine which colleges stopped reporting, how the published score distributions shifted, and finally how these changes differed across testing policies.
 
-## Chart 5: Scores rose while fewer colleges reported
+## Chart 5: Did published scores rise?
 
 ```{r, plot-ch05-median-lines}
 # Two lines: every college that reported in a given year (the set changes),
@@ -500,13 +496,13 @@ geom_ribbon(
 save_plot_as_png(plot = p, file_name = "05-median-lines.png", width = 8, height = 5)
 ```
 
-![](/pages/project/figs/05-median-lines.png){width=80% fig-alt="Line chart with two lines across 2018-19, 2021-22 and 2024-25. The median published average SAT across all colleges reporting that year rises from 1132 to 1149 to 1174, while the number of colleges reporting falls from 1,081 to 909 and 918. For the 730 colleges that published a score in all three years, the median rises less, from 1156 to 1165 to 1173, starting above the other line and meeting it in 2024-25. The gap between the two lines is shaded."}
+![](/pages/project/figs/05-median-lines.png){width=100% fig-alt="Line chart with two lines across 2018-19, 2021-22 and 2024-25. The median published average SAT across all colleges reporting that year rises from 1132 to 1149 to 1174, while the number of colleges reporting falls from 1,081 to 909 and 918. For the 730 colleges that published a score in all three years, the median rises less, from 1156 to 1165 to 1173, starting above the other line and meeting it in 2024-25. The gap between the two lines is shaded."}
 
 Across all colleges that published an average SAT score, the median rose from 1132 in 2018–19 to 1174 in 2024–25, a gain of 42 points. Over the same period, the number of reporting colleges fell from 1,081 to 918, about 15% fewer than before the pandemic.
 
 The dark line follows only the 730 colleges that published a score in all three years, whose median rose just 17 points, from 1156 to 1173. The 25-point difference between these trends suggests that changes in which colleges reported scores contributed to the overall rise. The fixed set also starts 24 points higher, raising the question of whether colleges that missed later reporting years had lower scores to begin with.
 
-## Chart 6: The colleges that stopped reporting were lower-scoring
+## Chart 6: Were the colleges that stopped reporting different?
 
 ```{r, plot-ch06-stopped-box}
 # "Kept publishing" = the 730 colleges in Chart 5's fixed set. Chart 8 uses the
@@ -560,7 +556,7 @@ p <- stopped |>
 save_plot_as_png(plot = p, file_name = "06-stopped-box.png", width = 8, height = 4.4)
 ```
 
-![](/pages/project/figs/06-stopped-box.png){width=90% fig-alt="Two rows of dots, one dot per college, showing each college's published average SAT in 2018-19, with a box marking the middle half of each group. The 730 colleges that kept publishing in every later year have a median of 1156. The 351 colleges that missed at least one later year, drawn in teal, have a median of 1091, 65 points lower, and more of them sit below 1100."}
+![](/pages/project/figs/06-stopped-box.png){width=100% fig-alt="Two rows of dots, one dot per college, showing each college's published average SAT in 2018-19, with a box marking the middle half of each group. The 730 colleges that kept publishing in every later year have a median of 1156. The 351 colleges that missed at least one later year, drawn in teal, have a median of 1091, 65 points lower, and more of them sit below 1100."}
 
 They were. Of the 1,081 colleges that published an average SAT in 2018–19, 351 did not publish one in 2021–22, 2024–25, or both. Before the pandemic, those colleges had a median average of 1091, compared with 1156 among the 730 colleges that kept publishing, a difference of 65 points.
 
@@ -568,7 +564,7 @@ Of the 351 colleges, 291 had stopped requiring scores by 2021–22, and 94 publi
 
 From here on, the charts follow the same colleges over time within each comparison, separating changes in published scores from changes in which institutions are included. The number of colleges varies slightly across charts because each analysis requires different measures to be available. The next question is whether the distribution of published scores shifted within colleges themselves.
 
-## Chart 7: Both ends of the reported score range shifted
+## Chart 7: Which end of the score range moved?
 
 ```{r, plot-ch07-pctile-change}
 pctile_cols <- c("p25_2018", "p25_2024", "p75_2018", "p75_2024")
@@ -616,19 +612,20 @@ p <- pctile_summary |>
   geom_vline(xintercept = 0, colour = dhriti_cols["muted"], linewidth = 0.5) +
   geom_segment(data = seg, aes(x = p25, xend = p75, y = group_label, yend = group_label),
                inherit.aes = FALSE, colour = dhriti_cols["rule"], linewidth = 2.5) +
-  geom_point(aes(colour = end), size = 4.5) +
+    geom_point(aes(fill = end), shape = 21, size = 4.5, colour = dhriti_cols["ink"], stroke = 0.8) +
   # values in ink: low end below its dot, high end above, so they never collide
   geom_text(aes(label = paste0(ifelse(med_change > 0, "+", ""), round(med_change)),
                 vjust = ifelse(pctile == "p25", 2.3, -1.5)),
             size = 3.6, fontface = "bold", colour = dhriti_cols["ink"]) +
-  scale_colour_manual(values = c("Low end (25th percentile)"  = unname(dhriti_cols["marigold"]),
-                                 "High end (75th percentile)" = dhriti_grey),
-                      breaks = c("Low end (25th percentile)", "High end (75th percentile)")) +
+    scale_fill_manual(values = c("Low end (25th percentile)"  = unname(dhriti_cols["marigold"]),
+                               "High end (75th percentile)" = "white"),
+                    breaks = c("Low end (25th percentile)", "High end (75th percentile)"),
+                    name = NULL) +
   scale_x_continuous(labels = function(x) paste0(ifelse(x > 0, "+", ""), x),
                      expand = expansion(mult = 0.15)) +
   scale_y_discrete(expand = expansion(add = 0.7)) +
   labs(
-    title = "Both ends of the reported score range shifted with testing policy",
+       title = "Relative to required colleges, the low end of the range rose most",
 subtitle = "Median change in summed SAT section percentiles, 2018-19 to 2024-25",
     x = "Median change (points)", y = NULL,
     caption = paste0(
@@ -651,15 +648,15 @@ subtitle = "Median change in summed SAT section percentiles, 2018-19 to 2024-25"
 save_plot_as_png(plot = p, file_name = "07-pctile-change.png", width = 8, height = 4.2)
 ```
 
-![](/pages/project/figs/07-pctile-change.png){width=90% fig-alt="Connected dot plot showing median changes in summed 25th and 75th SAT section percentiles from 2018-19 to 2024-25. Colleges that did not require scores in 2018-19 (81): low end +50, high end +40. Colleges that dropped the requirement (613): low end +25, high end +30. Colleges that required scores in all three years (47): low end -30, high end -10. Both measures rose in the first two groups and fell in the third."}
+![](/pages/project/figs/07-pctile-change.png){width=100% fig-alt="Connected dot plot showing median changes in summed 25th and 75th SAT section percentiles from 2018-19 to 2024-25. Colleges that did not require scores in 2018-19 (81): low end +50, high end +40. Colleges that dropped the requirement (613): low end +25, high end +30. Colleges that required scores in all three years (47): low end -30, high end -10. Both measures rose in the first two groups and fell in the third."}
 
 Colleges also report the 25th and 75th percentiles of SAT section scores, which can be combined to approximate the lower and upper ends of their reported score ranges. Following the same 741 colleges from 2018–19 to 2024–25 reveals a clear split by testing policy.
 
 At the 613 colleges that dropped the requirement, both ends rose, by a median of 25 points at the lower end and 30 at the upper end. At the 81 colleges that already did not require scores in 2018–19, the gains were larger, at 50 and 40 points respectively. At the 47 colleges that required scores in all three years, both measures fell, by 30 points at the lower end and 10 at the upper end.
 
-This divergence is consistent with selective score submission contributing to rising published scores, although changes in the lower end were not consistently larger than those at the upper end.
+Compared with colleges that kept their requirements, the low end of the range at colleges that dropped them rose about 55 points (+25 vs −30), while the high end rose about 40 (+30 vs −10). A bigger gain at the low end is what you'd expect if fewer low scorers were sending scores, although within the dropped group alone the two ends moved by similar amounts.
 
-## Chart 8: Scores rose where sending them was optional and fell where it was required
+## Chart 8: Did the change depend on testing policy?
 
 ```{r, plot-ch08-timing-lines}
 # Same colleges in every year: only those that published a score all three years
@@ -709,8 +706,7 @@ p <- timing_sat |>
   "shading = 95% confidence intervals"
 ),
     x = NULL, y = "Change since 2018-19 (points)",
-    caption = paste0("The same ", n_sat, " colleges, which published an average in all three years.\n",
-                     src_caption)
+    caption = paste0(src_caption)
   ) +
   theme_dhriti() +
   theme(legend.position = "none")
@@ -722,7 +718,7 @@ p <- timing_sat |>
 save_plot_as_png(plot = p, file_name = "08-timing-lines.png", width = 8, height = 4.8)
 ```
 
-![](/pages/project/figs/08-timing-lines.png){width=90% fig-alt="Line chart of the mean change in published SAT since 2018-19 for four groups of colleges, with a shaded 95% confidence interval for each group. Colleges that did not require scores in 2018-19 rise by about 32 points by 2024-25, and colleges that dropped the requirement by 2021-22 by about 19. Colleges that dropped it between 2021-22 and 2024-25 stay near zero (minus 6), and colleges that required scores in all three years fall by about 29. The intervals for the dropped-by-2021-22 group and the required group are far apart."}
+![](/pages/project/figs/08-timing-lines.png){width=100% fig-alt="Line chart of the mean change in published SAT since 2018-19 for four groups of colleges, with a shaded 95% confidence interval for each group. Colleges that did not require scores in 2018-19 rise by about 32 points by 2024-25, and colleges that dropped the requirement by 2021-22 by about 19. Colleges that dropped it between 2021-22 and 2024-25 stay near zero (minus 6), and colleges that required scores in all three years fall by about 29. The intervals for the dropped-by-2021-22 group and the required group are far apart."}
 
 This chart follows the 722 colleges that published an average SAT in all three years, revealing a clear divergence by testing policy: colleges that dropped the requirement by 2021–22 gained an average of 19 points by 2024–25, while those that continued requiring scores lost 29, with non-overlapping confidence intervals.
 
@@ -736,7 +732,7 @@ The 77 colleges that dropped the requirement later ended slightly below their st
 
 Higher published scores could also have a simpler explanation: colleges becoming more selective or enrolling a different mix of students. The last two charts examine whether changes in admission rates and the socioeconomic composition of undergraduates support these alternative explanations.
 
-## Chart 9: Colleges got easier to get into, not harder
+## Chart 9: Did colleges become more selective?
 
 ```{r, plot-ch09-admit-change}
 admit <- wide |>
@@ -814,16 +810,16 @@ p <- admit |>
 ```{r, saveplot-ch09-admit-change}
 #| include: false
 
-save_plot_as_png(plot = p, file_name = "09-admit-change.png", width = 9, height = 5.4)
+save_plot_as_png(plot = p, file_name = "09-admit-change.png", width = 8, height = 5.2)
 ```
 
-![](/pages/project/figs/09-admit-change.png){width=95% fig-alt="Three scatter plots, one per group, with each college's 2018-19 admission rate on the x axis and its change in admission rate by 2024-25 on the y axis, a zero line and a dashed median line, with the median given in each panel's corner. Above zero means easier to get into. Did not require scores in 2018-19 (309 colleges): median change plus 3.5 points, 61% got easier. Dropped the requirement (902 colleges): median plus 4.8 points, 66% got easier. Required scores in all three years (52 colleges): median minus 0.8 points, 48% got easier. In the dropped group, most of the colleges with admission rates below 25% became harder to get into."}
+![](/pages/project/figs/09-admit-change.png){width=100% fig-alt="Three scatter plots, one per group, with each college's 2018-19 admission rate on the x axis and its change in admission rate by 2024-25 on the y axis, a zero line and a dashed median line, with the median given in each panel's corner. Above zero means easier to get into. Did not require scores in 2018-19 (309 colleges): median change plus 3.5 points, 61% got easier. Dropped the requirement (902 colleges): median plus 4.8 points, 66% got easier. Required scores in all three years (52 colleges): median minus 0.8 points, 48% got easier. In the dropped group, most of the colleges with admission rates below 25% became harder to get into."}
 
-If test-optional colleges had become more selective, admitting a smaller share of applicants, that could offer another explanation for rising published scores. Instead, of the 902 colleges that dropped the requirement, 66% admitted a larger share of applicants in 2024–25 than in 2018–19, with a median increase of 4.8 percentage points. Colleges that already did not require scores moved in the same direction (+3.5 points), while admission rates at colleges that retained requirements changed relatively little (−0.8 points).
+Instead, of the 902 colleges that dropped the requirement, 66% admitted a larger share of applicants in 2024–25 than in 2018–19, with a median increase of 4.8 percentage points. Colleges that already did not require scores moved in the same direction (+3.5 points), while admission rates at colleges that retained requirements changed relatively little (−0.8 points).
 
-One exception stands out in the middle panel: of the 50 colleges that admitted fewer than a quarter of applicants in 2018–19, 44 became harder to get into. Although admission rates do not directly measure the academic strength of applicants, the broader pattern makes increasing selectivity a less convincing explanation for the rise in published SAT scores.
+One exception stands out in the middle panel: of the 50 colleges that dropped the requirement and admitted fewer than a quarter of applicants in 2018–19, 44 became harder to get into. Some of the downward tilt in each panel is also mechanical, because colleges that already admitted almost everyone had little room to admit more, so the comparison rests on each group's median rather than the slope. Although admission rates do not directly measure the academic strength of applicants, the broader pattern makes increasing selectivity a less convincing explanation for the rise in published SAT scores.
 
-## Chart 10: Pell Grant shares changed by similar amounts
+## Chart 10: Did colleges enrol wealthier students?
 
 ```{r, plot-ch10-pell-dots}
 pell <- wide |>
@@ -885,9 +881,9 @@ p <- pell |>
 save_plot_as_png(plot = p, file_name = "10-pell-dots.png", width = 8, height = 4.8)
 ```
 
-![](/pages/project/figs/10-pell-dots.png){width=90% fig-alt="Three rows of dots, one dot per college, showing the change in each college's share of Pell grant students from 2018-19 to 2024-25, with a bar for the middle half of colleges and a white dot at the median. Did not require scores in 2018-19 (308 colleges): median minus 1.3 points. Dropped the requirement (901 colleges): median minus 1.8. Required scores in all three years (50 colleges): median minus 2.2. All three groups are centred slightly below zero and overlap almost completely."}
+![](/pages/project/figs/10-pell-dots.png){width=100% fig-alt="Three rows of dots, one dot per college, showing the change in each college's share of Pell grant students from 2018-19 to 2024-25, with a bar for the middle half of colleges and a white dot at the median. Did not require scores in 2018-19 (308 colleges): median minus 1.3 points. Dropped the requirement (901 colleges): median minus 1.8. Required scores in all three years (50 colleges): median minus 2.2. All three groups have slightly negative medians, with substantial overlap in their distributions."}
 
-Another possibility is that test-optional colleges started enrolling more advantaged students, who tend to score higher. Pell Grant receipt provides a rough measure of socioeconomic disadvantage, so if test-optional colleges had shifted disproportionately toward wealthier students, we might expect their Pell shares to have fallen faster.
+Another possibility is that changes in the socioeconomic composition of students contributed to rising published scores. Pell Grant receipt provides a rough measure of socioeconomic disadvantage, so if test-optional colleges had shifted disproportionately toward wealthier students, we might expect their Pell shares to have fallen faster.
 
 Instead, the median Pell share fell by 1.8 percentage points at colleges that dropped the requirement, 1.3 points at those that already did not require scores, and 2.2 points at those that retained requirements. The similar declines across all three groups offer little support for socioeconomic change as the main explanation for their diverging published SAT scores.
 
@@ -901,17 +897,15 @@ Even when following the same colleges over time, published scores rose where tes
 
 Together, these patterns are consistent with fewer low-scoring students submitting scores and lower-scoring colleges being less consistently represented in published data. But several limits apply.
 
-**The data does not show who submitted scores.** The College Scorecard variables used in this project do not report how many students submitted scores, so the central student-level mechanism is inferred from comparisons between groups, not observed directly. The federal admissions survey that feeds the Scorecard (IPEDS) collects information on the proportion of entering students submitting test scores. Examining those submission rates alongside published averages would provide a more direct test of this explanation.
+**The data does not show who submitted scores.** The College Scorecard variables used in this project do not identify which students submitted or withheld their test scores. The [IPEDS Admissions survey](https://nces.ed.gov/ipeds/use-the-data/download-survey-material/2024/admissions/package_14_102.pdf#page=4) collects the number and percentage of enrolled students whose SAT or ACT scores were used in admissions decisions. These additional measures could help investigate changes in score-reporting coverage, although they would not directly reveal the scores of students who chose not to submit them.
 
-**The published averages may not all be measured the same way.** The Scorecard's SAT measure incorporates ACT scores converted to the SAT scale, and the wording of the underlying admissions survey changed over the period studied. Changes in whether scores were submitted or used in admissions could affect which students are represented in published statistics, independently of changes in their academic performance.
-
-**The score ranges are approximations.** Chart 7 combines the corresponding percentiles of the mathematics and verbal SAT sections to approximate the lower and upper ends of published score ranges. These sums are not necessarily the exact percentiles of total SAT scores because students may occupy different positions in the two section distributions.
+**Published averages depend on reporting practices.** Comparisons over time assume that the underlying score measures and reporting practices are sufficiently consistent. Changes in which students' scores are included in institutional statistics could affect published averages independently of changes in academic performance.
 
 **The groups were not assigned at random.** Colleges chose their own testing policies and timing, and the 52 colleges that required scores in all three observed years may differ systematically from those that dropped the requirement. Chart 8 also shows that some groups were already moving differently before their observed policy changes. These comparisons therefore establish associations rather than causal effects.
 
-**Three snapshots, one self-reported policy.** The data covers 2018–19, 2021–22 and 2024–25 only, so it cannot show the exact year a college changed policy or brief changes in between. Each college's policy is a single category it reports itself, which cannot capture partial policies, such as requiring scores for some programs only. The category labelled test-blind in this project refers to scores being neither required nor recommended, which does not necessarily mean they are excluded from consideration.
+**Three snapshots, one self-reported policy.** The data covers 2018–19, 2021–22 and 2024–25 only, so it cannot show the exact year a college changed policy or brief changes in between. Each college's policy is a single category it reports itself, which cannot capture partial policies, such as requiring scores for some programs only. The category labelled test-blind in this project refers to scores being neither required nor recommended.
 
-**Every college counts equally.** The medians and averages are taken across colleges, not students. A college with 300 students counts as much as a state flagship with 30,000. The number of colleges also varies across charts depending on which measures are available, so the comparisons do not always represent identical sets of institutions.
+**Every college counts equally.** The medians and averages are taken across colleges, not students. A college with 300 students counts as much as a larger institution with 30,000. The number of colleges also varies across charts depending on which measures are available, so the comparisons do not always represent identical sets of institutions.
 
 **Who is in the sample.** The project covers public and private nonprofit bachelor's-granting colleges with at least 200 undergraduates, excluding special-focus institutions. Results may not hold for smaller colleges or for-profit colleges.
 
