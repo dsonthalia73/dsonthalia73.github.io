@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>The Changing Landscape of Standardized Testing in College Admissions</title>
+<title>Standardized Testing in College Admissions</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -151,7 +151,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">The Changing Landscape of Standardized Testing in College Admissions</h1>
+<h1 class="title">Standardized Testing in College Admissions</h1>
 <p class="subtitle lead">Research motivation, data sources and analytical approach</p>
 </div>
 
@@ -170,19 +170,19 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Before the COVID-19 pandemic, submitting an SAT or ACT score was a standard part of applying to a four-year college in the United States. In 2018–19, three out of four colleges in this dataset required one. By 2021–22, testing requirements had become rare, and by 2024–25, only about one college in twenty still required a score.</p>
-<p>This matters because published SAT averages are often used by students, families, guidebooks, and rankings to assess colleges and their students. When submitting a score becomes optional, students with stronger scores may be more inclined to report them. A college’s published average can therefore rise even without a corresponding improvement in students’ academic performance.</p>
+<p>Published SAT averages are often used by students, families, guidebooks, and rankings to assess colleges and their students. When submitting a score becomes optional, students with stronger scores may be more inclined to report them. A college’s published average can therefore rise even without a corresponding improvement in students’ academic performance.</p>
 <p>This project tracks that shift across 1,273 colleges. It examines how common testing was before the pandemic, how quickly requirements changed, what happened to published SAT averages afterward, and whether changes in admission rates or socioeconomic composition offer alternative explanations.</p>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">The question</h2>
 <p>When colleges stopped requiring SAT or ACT scores, did the average score they published go up? And does the pattern look like stronger entering classes, or like a smaller and more selective group of students choosing to report their scores?</p>
-<p>To investigate this, I compare colleges that stopped requiring scores with those that retained their requirements through the three time periods. If selective score submission contributed to rising published averages, we might expect larger increases at colleges where testing became optional.</p>
+<p>To investigate this, I compare colleges that stopped requiring scores with those that retained their requirements through the three time periods.</p>
 <p>These comparisons cannot establish a causal effect, but they can help assess whether the observed patterns are consistent with changes in score submission and reporting.</p>
 </section>
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The data</h2>
 <p>The data come from the U.S. Department of Education’s <a href="https://collegescorecard.ed.gov/">College Scorecard</a>, pulled with the <code>rscorecard</code> R package. I use three academic years: 2018-19, before the pandemic; 2021-22, the first full admissions cycle after it began; and 2024-25, the latest year examined in this project.</p>
-<p>The analysis sample is 1,273 public and private nonprofit colleges that grant bachelor’s degrees. To be included in the analysis, a college had to enroll at least 200 undergraduates in every year, could not be a special-focus institution (such as a standalone seminary or art school), and had to report a test policy in all three years. I also dropped the 2 colleges that went the other way and started requiring scores, since they are too few to analyze.</p>
-<p>Each college’s test policy comes from the Scorecard variable <code>ADMCON7</code> <a href="https://collegescorecard.ed.gov/data/data-documentation/">College Scorecard data documentation</a>. I group the reported policies into three categories: required, optional (including recommended), and test-blind. The last category refers to scores being neither required nor recommended, rather than necessarily excluded from consideration. From the policies reported in the three observed years, I sort colleges into five groups according to when they stopped requiring scores:</p>
+<p>The analysis sample is 1,273 public and private nonprofit colleges that grant bachelor’s degrees. To be included in the analysis, a college had to enrol at least 200 undergraduates in every year, could not be a special-focus institution (such as a standalone seminary or art school), and had to report a test policy in all three years. I also dropped the 2 colleges that went the other way and started requiring scores, since they are too few to analyse.</p>
+<p>Each college’s test policy comes from the Scorecard variable <code>ADMCON7</code> (<a href="https://collegescorecard.ed.gov/data/data-documentation/">College Scorecard data documentation</a>). I group the reported policies into three categories: required, optional (including recommended), and test-blind. The last category refers to scores being neither required nor recommended, rather than necessarily excluded from consideration. From the policies reported in the three observed years, I sort colleges into five groups according to when they stopped requiring scores:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 30%">
@@ -249,8 +249,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="academic-integrity-statement" class="level2">
 <h2 class="anchored" data-anchor-id="academic-integrity-statement">Academic Integrity Statement</h2>
-<p>This project is the culmination of my work in PSYC167 (Data Visualisation, Fall 2026). I developed the research question, prepared and analysed the data, designed the visualisations and built this website. All external data sources, academic literature and visualisation research used in the project are acknowledged through citations and references.</p>
-<p>I used generative AI tools (ChatGPT) as supplementary aids: to help write and debug the R code for the visualisations, to review chart design, and to troubleshoot website deployment. The written analysis, statistical interpretations and selection of references from the course material are my own. I carried out data validation and reproducibility checks to ensure the analysis is accurate and consistent.</p>
+<p>This is my final project for PSYC167 (Data Visualisation, Fall 2026). I developed the research question, prepared and analysed the data, designed the visualisations and built this website. All external data sources, academic literature and visualisation research used in the project are acknowledged through citations and references.</p>
+<p>I used generative AI tools (ChatGPT and Claude) as supplementary aids: to help write and debug the R code for the visualisations, to review chart design, and to troubleshoot website deployment. The written analysis, statistical interpretations and selection of references from the course material are my own. I carried out data validation and reproducibility checks to ensure the analysis is accurate and consistent.</p>
 <p>I take full responsibility for the final content, methodological decisions, interpretations and conclusions presented here.</p>
 
 

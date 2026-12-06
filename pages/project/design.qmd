@@ -93,13 +93,13 @@ Headings use Bricolage Grotesque and body text uses Source Serif 4, on the site 
 
 **Use position before length, angle or area.** Cleveland and McGill (1984) ranked the elementary judgements people make when reading charts and found that comparing positions along a common scale is the most accurate. Heer and Bostock (2010) replicated that ranking with crowdsourced participants. Most charts here therefore encode the key comparison as position on a shared axis: dot plots in Charts 7 and 10, lines in Charts 5 and 8, and the baseline segment in Chart 3.
 
-**Don't use bars for averages.** Newman and Scholl (2012) showed that people judge values inside a bar as more likely than values just outside it, even when the bar shows a mean. Correll and Gleicher (2014) found that error bars on bar charts invite the same misreading. Medians and means in this project are drawn as points, lines or marked positions, never as bar heights, and Chart 8 shows uncertainty (confident interval) as shaded bands.
+**Don't use bars for averages.** Newman and Scholl (2012) showed that people judge values inside a bar as more likely than values just outside it, even when the bar shows a mean. Correll and Gleicher (2014) found that error bars on bar charts invite the same misreading. Medians and means in this project are drawn as points, lines or marked positions, never as bar heights, and Chart 8 shows uncertainty as shaded bands.
 
 **Lines for trends, bars for discrete comparisons.** Zacks and Tversky (1999) found that readers describe line graphs as trends and bar graphs as comparisons between separate items. Line charts are used only where the message is change over time (Charts 5 and 8). Bars are used for counts and shares of distinct groups (Charts 3 and 4).
 
 **Show the distribution, not just the summary.** People can rapidly extract summary properties from collections of visual marks (Szafir et al., 2016), so showing every college lets readers check a summary against the data behind it. Charts 2, 6 and 10 plot one mark per college.
 
-**Choose the axis range deliberately.** A range set just around the data can exaggerate small effects, while an excessively broad range can obscure meaningful differences (Pandey et al., 2015; Witt, 2019). Witt's research suggests that axis ranges of approximately 1.5 standard deviations can improve effect-size perception in contexts involving standardized effects. Chart 5 adapts this principle to the distribution of published SAT averages. Charts 7, 9 and 10 plot changes against an explicit zero line instead of raw levels.
+**Choose the axis range deliberately.** A range set just around the data can exaggerate small effects, while an excessively broad range can obscure meaningful differences (Pandey et al., 2015; Witt, 2019). Witt's research suggests that axis ranges of approximately 1.5 standard deviations can improve effect-size perception in contexts involving standardised effects. Chart 5 adapts this principle to the distribution of published SAT averages. Charts 7, 9 and 10 plot changes against an explicit zero line instead of raw levels.
 
 **Arrangement shapes the message.** Fygenson et al. (2024) found that ordering bars invites ranking messages, while spacing and colour invite grouping messages. Chart 4 orders bars by testing-policy trajectory rather than frequency and uses a bracket to group colleges that dropped their requirements. All group charts keep the same top-to-bottom order.
 
@@ -145,7 +145,7 @@ Schloss, K. B., Gramazio, C. C., Silverman, A. T., Parker, M. L., & Wang, A. S. 
 
 Szafir, D. A., Haroz, S., Gleicher, M., & Franconeri, S. (2016). Four types of ensemble coding in data visualizations. *Journal of Vision, 16*(5), 11. [DOI](https://doi.org/10.1167/16.5.11).
 
-Witt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis. *Meta-Psychology, 3*. https://doi.org/10.15626/10.5626/MP.2018.895
+Witt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis. *Meta-Psychology, 3*. https://doi.org/10.15626/MP.2018.895
 
 Xiong, C., van Weelden, L., & Franconeri, S. (2020). The curse of knowledge in visual data communication. *IEEE Transactions on Visualization and Computer Graphics, 26*(12), 3051–3062. [DOI](https://doi.org/10.1109/TVCG.2019.2917689).
 
